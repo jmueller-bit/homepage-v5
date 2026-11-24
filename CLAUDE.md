@@ -24,11 +24,15 @@ node src/data/navigation.test.mjs   # jeder Navigationslink hat eine Route in Ap
 node src/data/team.test.mjs         # Contentful-Team mit Live-Porträts zusammenführen
 node src/services/contentfulMapper.test.mjs  # News: fehlende Felder automatisch ergänzen
 node src/lib/feder.test.mjs         # Feder-Animation, Schwung-Projektion, Gummiband
+node api/_lib/sitzung.test.mjs      # Admin: Sitzungs-Cookie, Herkunft, Rollenprüfung
+node api/_lib/redakteure.test.mjs   # Admin: wer bekommt welche Rolle
 ```
 
 ## Umgebungsvariablen
 
 Contentful braucht `VITE_CONTENTFUL_SPACE_ID` und `VITE_CONTENTFUL_ACCESS_TOKEN` (optional `VITE_CONTENTFUL_ENVIRONMENT`, Default `master`) in einer lokalen `.env`. Ohne sie läuft die App weiter; nur die CMS-Abfragen schlagen fehl und die Seiten zeigen ihren Fehlerzustand (Stellen zeigt dann die statische Anzeige aus `src/data/inhalte.js`).
+
+Verwaltung (`/admin`) braucht zusätzlich, nur am Server (ohne `VITE_`, nie ins Bundle): `CONTENTFUL_MANAGEMENT_TOKEN` (Personal Access Token), `SESSION_SECRET` (≥ 32 Zeichen, z. B. `openssl rand -base64 48`), `ADMIN_EMAILS` (kommagetrennt). Öffentlich: `VITE_GOOGLE_CLIENT_ID` (OAuth-Client „Webanwendung“, erlaubte JavaScript-Quellen: Produktionsdomain und `http://localhost:5173`).
 
 ## Architektur
 
@@ -40,7 +44,8 @@ Contentful braucht `VITE_CONTENTFUL_SPACE_ID` und `VITE_CONTENTFUL_ACCESS_TOKEN`
 - **Contentful**: `src/services/contentful.js` enthält den Client und je Content-Type eine Fetch-Funktion (`newsArtikel`, `teamMitglied`, `galleryImage`, `stellenangebot`). Feldnamen im CMS sind deutsch (`titel`, `slug`, `datum`, `inhalt`, `titelbild` …). `contentfulMapper.js` mappt Einträge auf englische Frontend-Objekte. Rich Text wird mit `@contentful/rich-text-react-renderer` gerendert.
 - **Contentful-Modell (Space alz-home)**: Neuigkeit (`newsArtikel`, Pflicht nur Titel + Inhalt), Fotoalbum (`galleryImage`), Teammitglied (`teamMitglied`), Stellenanzeige (`stellen`), Termin (`termin`). Feld-IDs sind deutsch und klein. `schuleEvent` ist ein Altbestand und wird nicht abgefragt. Anleitung für Lehrer:innen: `docs/ANLEITUNG-LEHRER.md`.
 - **Datenfluss News**: `useNewsArticles` / `useNewsArticle` (in `src/hooks/`) → Service → Mapper; Lade-/Fehlerzustände über `NewsSkeleton` und `NewsError`. Team, Gallery und Stellen rufen den Service direkt in der Seite auf.
-- **Vercel**: `vercel.json` schreibt alle Pfade auf `index.html` um (SPA-Fallback). Deployment über die Vercel-Git-Integration (Repo `jmueller-bit/homepage-v5`): jeder Push auf `main` geht in Produktion, andere Branches bekommen Vorschau-Links. Die Contentful-Variablen stehen in den Vercel-Projekteinstellungen.
+- **Verwaltung**: `/admin` (lazy, `noindex`) meldet mit Google an. `api/` sind Vercel Functions als Web-Handler (`export function GET/POST(request)`); lokal führt sie ein Plugin in `vite.config.js` aus. `api/_lib/sitzung.js`: Google-ID-Token prüfen (jose), Sitzung als HS256-JWT im HttpOnly-Cookie, Origin-Prüfung für POST, `verlangeSitzung(request, rollen)` für jede Admin-Route (schlägt die Rolle jedes Mal neu nach). Rollen: `admin` nur aus `ADMIN_EMAILS`, `lehrer` aus veröffentlichten Contentful-Einträgen vom Typ `redakteur` (Feld `email`). Löschen heißt in der Verwaltung immer: Veröffentlichung aufheben und archivieren.
+- **Vercel**: `vercel.json` schreibt alle Pfade außer `/api/` auf `index.html` um (SPA-Fallback). Deployment über die Vercel-Git-Integration (Repo `jmueller-bit/homepage-v5`): jeder Push auf `main` geht in Produktion, andere Branches bekommen Vorschau-Links. Die Contentful-Variablen stehen in den Vercel-Projekteinstellungen.
 
 ## Weitere Doku
 

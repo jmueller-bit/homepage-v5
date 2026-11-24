@@ -1,0 +1,58 @@
+.admin {
+  padding-top: 48px;
+  padding-bottom: 96px;
+  max-width: 900px;
+}
+
+.admin-fehler {
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  background: var(--rot-tint);
+  border-left: 6px solid var(--logo-rot);
+  border-radius: var(--radius);
+}
+
+.admin-anmeldung {
+  display: grid;
+  gap: 24px;
+  max-width: 34em;
+}
+
+.admin-google { min-height: 44px; }
+
+.admin-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.admin-bereiche {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.admin-bereiche li {
+  padding: 24px;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-top: 6px solid var(--logo-gruen);
+  border-radius: var(--radius);
+}
+
+.admin-bereiche li:nth-child(3n + 2) { border-top-color: var(--logo-ocker); }
+.admin-bereiche li:nth-child(3n + 3) { border-top-color: var(--logo-rot); }
+
+.admin-bereiche h2 { font-size: 1.35rem; }
+
+.admin-bald {
+  margin-top: 12px;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}

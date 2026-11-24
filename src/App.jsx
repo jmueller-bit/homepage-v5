@@ -22,6 +22,7 @@ const Kontakt = lazy(() => import('./pages/Kontakt'));
 const Gallery = lazy(() => import('./pages/Gallery'));
 const Impressum = lazy(() => import('./pages/Impressum'));
 const Datenschutz = lazy(() => import('./pages/Datenschutz'));
+const Admin = lazy(() => import('./pages/admin/Admin'));
 const NichtGefunden = lazy(() => import('./pages/NichtGefunden'));
 const Sitemap = lazy(() => import('./pages/Sitemap'));
 const Philosophie = lazy(() => import('./pages/Philosophie'));
@@ -60,6 +61,7 @@ function App() {
             <Route path="/impressum" element={<Impressum />} />
             <Route path="/datenschutz" element={<Datenschutz />} />
             <Route path="/sitemap" element={<Sitemap />} />
+            <Route path="/admin" element={<Admin />} />
             <Route path="*" element={<NichtGefunden />} />
           </Routes>
           </Suspense>
