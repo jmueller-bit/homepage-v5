@@ -57,12 +57,12 @@ function Datenschutz() {
 
                 <div className="legal-section">
                   <h3>Kommunikation</h3>
-                  <p>Wenn Sie mit uns Kontakt aufnehmen (Telefon, E-Mail, Online-Formular), verarbeiten wir folgende Daten:</p>
+                  <p>Wenn Sie mit uns Kontakt aufnehmen (Telefon oder E-Mail), verarbeiten wir folgende Daten:</p>
                   <ul>
                     <li>Name, E-Mail-Adresse, Telefonnummer</li>
-                    <li>Eingegebene Formulardaten</li>
                     <li>Inhalt Ihrer Anfrage</li>
                   </ul>
+                  <p>Auf dieser Website gibt es kein Kontaktformular.</p>
                   <p><strong>Zweck:</strong> Abwicklung der Kommunikation mit Kunden und Interessenten</p>
                   <p><strong>Speicherdauer:</strong> Dauer des Geschäftsfalls und der gesetzlichen Vorschriften</p>
                   <p><strong>Rechtsgrundlagen:</strong> Art. 6 Abs. 1 lit. a, b und f DSGVO</p>
@@ -70,26 +70,47 @@ function Datenschutz() {
 
                 <div className="legal-section">
                   <h3>Cookies</h3>
-                  <p>Unsere Website verwendet HTTP-Cookies, um nutzerspezifische Daten zu speichern. Ein Cookie ist eine kleine Textdatei, die im Browser gespeichert wird.</p>
-                  
-                  <h4>Arten von Cookies:</h4>
-                  <ul>
-                    <li><strong>Notwendige Cookies:</strong> Erforderlich für grundlegende Funktionen</li>
-                    <li><strong>Funktionale Cookies:</strong> Erleichtern die Bedienung (z.B. gespeicherte Formulardaten)</li>
-                    <li><strong>Analyse-Cookies:</strong> Verwendung von Google Analytics</li>
-                  </ul>
-                  
-                  <p><strong>Cookie-Einstellungen:</strong> Sie können Cookies in Ihren Browser-Einstellungen verwalten oder löschen.</p>
+                  <p>Die öffentliche Website setzt <strong>keine Cookies</strong> und verwendet kein Google Analytics und keine Werbe- oder Tracking-Dienste. Deshalb gibt es auch kein Cookie-Banner.</p>
+                  <p>Nur im Verwaltungsbereich für Mitarbeiter:innen (siehe unten) wird nach der Anmeldung ein technisch notwendiges Cookie gesetzt.</p>
                 </div>
 
                 <div className="legal-section">
-                  <h3>Google Analytics</h3>
-                  <p>Wir verwenden Google Analytics, um das Nutzerverhalten anonym zu analysieren und unser Angebot zu verbessern.</p>
+                  <h3>Besuchsstatistik (Vercel Web Analytics)</h3>
+                  <p>Um zu sehen, welche Seiten wie oft aufgerufen werden, verwenden wir Vercel Web Analytics. Der Dienst arbeitet ohne Cookies und speichert keine IP-Adressen. Erfasst werden zusammengefasst aufgerufene Seite, verweisende Seite, Gerätetyp, Browser, Betriebssystem und Land. Besucher:innen werden nur über einen täglich wechselnden, anonymen Wert gezählt; ein Wiedererkennen über Tage hinweg ist nicht möglich.</p>
                   <ul>
-                    <li><strong>Anbieter:</strong> Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland</li>
-                    <li><strong>Verarbeitete Daten:</strong> IP-Adresse (anonymisiert), Browsertyp, verwendetes Gerät, besuchte Seiten, Verweildauer</li>
-                    <li><strong>Speicherdauer:</strong> 14 Monate</li>
-                    <li><strong>Opt-out:</strong> Sie können die Erfassung durch Google Analytics verhindern, indem Sie das <a href="https://tools.google.com/dlpage/gaoptout?hl=de" target="_blank" rel="noopener noreferrer">Browser-Add-on zur Deaktivierung von Google Analytics</a> installieren.</li>
+                    <li><strong>Anbieter:</strong> Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA</li>
+                    <li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer bedarfsgerechten Website)</li>
+                  </ul>
+                </div>
+
+                <div className="legal-section">
+                  <h3>Inhalte und Bilder (Contentful)</h3>
+                  <p>Neuigkeiten, Fotoalben, Termine und Teaminformationen verwalten wir im Content-Management-System Contentful. Beim Aufruf dieser Seiten lädt Ihr Browser die Inhalte und Bilder direkt von den Servern von Contentful; dabei wird technisch bedingt Ihre IP-Adresse übertragen.</p>
+                  <ul>
+                    <li><strong>Anbieter:</strong> Contentful GmbH, Max-Urich-Straße 3, 13355 Berlin, Deutschland</li>
+                    <li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer zuverlässigen Darstellung der Inhalte)</li>
+                  </ul>
+                </div>
+
+                <div className="legal-section">
+                  <h3>Schriften</h3>
+                  <p>Die verwendeten Schriften liegen auf unserem eigenen Server. Es werden keine Schriften von Google oder anderen Anbietern nachgeladen.</p>
+                </div>
+
+                <div className="legal-section">
+                  <h3>Links zu Google Drive, YouTube und Instagram</h3>
+                  <p>Wir binden keine Inhalte dieser Dienste in unsere Seiten ein. Es gibt nur Links. Erst wenn Sie einen solchen Link anklicken, öffnet sich die Seite des Anbieters und es gelten dessen Datenschutzbestimmungen:</p>
+                  <ul>
+                    <li>Google Drive und YouTube: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland – <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Google</a></li>
+                    <li>Instagram: Meta Platforms Ireland Limited, Merrion Road, Dublin 4, Irland – <a href="https://privacycenter.instagram.com/policy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Instagram</a></li>
+                  </ul>
+                </div>
+
+                <div className="legal-section">
+                  <h3>Verwaltungsbereich für Mitarbeiter:innen</h3>
+                  <p>Unter <code>/admin</code> pflegen freigegebene Mitarbeiter:innen die Inhalte der Website. Die Anmeldung erfolgt mit dem Google-Konto der Schule („Mit Google anmelden“, Google Ireland Limited). Dabei erhalten wir Name und E-Mail-Adresse, um zu prüfen, ob die Person freigegeben ist. Nach der Anmeldung wird ein technisch notwendiges Cookie gesetzt, das nach 8 Stunden abläuft. Der Bereich ist für Besucher:innen der Website nicht vorgesehen.</p>
+                  <ul>
+                    <li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b und f DSGVO</li>
                   </ul>
                 </div>
 
@@ -101,16 +122,16 @@ function Datenschutz() {
 
                 <div className="legal-section">
                   <h3>Webhosting</h3>
-                  <p>Unsere Website wird bei Vercel gehostet. Beim Besuch werden automatisch folgende Daten gespeichert:</p>
+                  <p>Unsere Website wird bei Vercel Inc. (440 N Barranca Ave #4133, Covina, CA 91723, USA) gehostet. Damit die Seiten ausgeliefert werden können, verarbeitet Vercel beim Aufruf technisch notwendige Daten, insbesondere:</p>
                   <ul>
-                    <li>IP-Adresse (anonymisiert)</li>
+                    <li>IP-Adresse</li>
                     <li>Datum und Uhrzeit des Zugriffs</li>
-                    <li>Browsertyp und -version</li>
-                    <li>Betriebssystem</li>
+                    <li>aufgerufene Seite</li>
+                    <li>Browsertyp und -version, Betriebssystem</li>
                     <li>Referrer URL</li>
                   </ul>
-                  <p><strong>Speicherdauer:</strong> 2 Wochen, danach automatische Löschung</p>
-                  <p><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse)</p>
+                  <p>Vercel ist nach dem EU-US Data Privacy Framework zertifiziert; die Datenübermittlung in die USA stützt sich auf diesen Angemessenheitsbeschluss der EU-Kommission.</p>
+                  <p><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse am sicheren Betrieb der Website)</p>
                 </div>
 
                 <div className="legal-section">
