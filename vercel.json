@@ -22,6 +22,9 @@
   "functions": {
     "api/foto.js": {
       "maxDuration": 60
+    },
+    "api/news-foto.js": {
+      "maxDuration": 60
     }
   }
 }

@@ -56,5 +56,5 @@ export async function hochladen(bytes) {
 }
 
 export const feld = (fields, name) => fields?.[name]?.[SPRACHE]
-export const lokal = (wert) => ({ [SPRACHE]: wert })
+export const lokal = (wert, bisher = {}) => ({ ...bisher, [SPRACHE]: wert }) // andere Sprachen bleiben erhalten
 export { SPRACHE }

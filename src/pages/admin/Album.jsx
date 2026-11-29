@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import AdminRahmen from './AdminRahmen';
 import FotoUpload from './FotoUpload';
-import { ladeAlbum, beschreibeFoto, entferneFoto } from './adminApi';
+import { ladeAlbum, beschreibeFoto, entferneFoto, fotoInsAlbum } from './adminApi';
 
 function Foto({ albumId, foto, beiEntfernt, beiFehler }) {
   const [text, setText] = useState(foto.beschreibung);
@@ -81,7 +81,7 @@ function AlbumInhalt() {
       </p>
       {fehler && <p className="admin-fehler" role="alert">{fehler}</p>}
 
-      <FotoUpload albumId={album.id} beiFoto={neuesFoto} />
+      <FotoUpload senden={fotoInsAlbum(album.id)} beiFoto={neuesFoto} />
 
       {album.fotos.length > 0 && (
         <ul className="admin-fotos">

@@ -25,6 +25,8 @@ const Datenschutz = lazy(() => import('./pages/Datenschutz'));
 const Admin = lazy(() => import('./pages/admin/Admin'));
 const AdminAlben = lazy(() => import('./pages/admin/Alben'));
 const AdminAlbum = lazy(() => import('./pages/admin/Album'));
+const AdminNeuigkeiten = lazy(() => import('./pages/admin/Neuigkeiten'));
+const AdminBeitrag = lazy(() => import('./pages/admin/Beitrag'));
 const NichtGefunden = lazy(() => import('./pages/NichtGefunden'));
 const Sitemap = lazy(() => import('./pages/Sitemap'));
 const Philosophie = lazy(() => import('./pages/Philosophie'));
@@ -66,6 +68,8 @@ function App() {
             <Route path="/admin" element={<Admin />} />
             <Route path="/admin/alben" element={<AdminAlben />} />
             <Route path="/admin/alben/:id" element={<AdminAlbum />} />
+            <Route path="/admin/neuigkeiten" element={<AdminNeuigkeiten />} />
+            <Route path="/admin/neuigkeiten/:id" element={<AdminBeitrag />} />
             <Route path="*" element={<NichtGefunden />} />
           </Routes>
           </Suspense>

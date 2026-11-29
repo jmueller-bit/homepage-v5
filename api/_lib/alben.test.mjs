@@ -26,7 +26,7 @@ const album = zuAlbum(
 )
 assert.deepEqual(album, { id: 'x', titel: 'Sport', veroeffentlicht: true, fotos: [{ id: 'a', url: 'https://images.ctfassets.net/a.jpg', beschreibung: 'Kinder' }] })
 assert.equal(zuAlbum({ sys: { id: 'y' }, fields: {} }, new Map()).veroeffentlicht, false)
-const { passtZumTyp } = await import('../foto.js')
+const { passtZumTyp } = await import('./assets.js')
 assert.equal(passtZumTyp(Uint8Array.from([0xff, 0xd8, 0xff, 0xe0]), 'image/jpeg'), true)
 assert.equal(passtZumTyp(new TextEncoder().encode('<html>'), 'image/jpeg'), false, 'HTML als JPEG abgelehnt')
 assert.equal(passtZumTyp(new TextEncoder().encode('RIFF1234WEBPVP8 '), 'image/webp'), true)

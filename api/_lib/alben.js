@@ -1,22 +1,11 @@
-import { cma, hochladen, feld, lokal, SPRACHE, CmaFehler } from './cma.js'
+import { cma, feld, lokal, CmaFehler } from './cma.js'
+import { Eingabefehler, istId, pruefeText, pruefeBeschreibung } from './eingabe.js'
+import { legeFotoAn, archiviere, raeumeAuf } from './assets.js'
+
+export { Eingabefehler, istId, pruefeBeschreibung }
 
 // Reine Hilfen (getestet in alben.test.mjs)
-const ID = /^[A-Za-z0-9_-]{1,64}$/
-export const istId = (x) => typeof x === 'string' && ID.test(x)
-
-export function pruefeTitel(titel) {
-  const t = typeof titel === 'string' ? titel.trim() : ''
-  if (t.length < 2 || t.length > 120) throw new Eingabefehler('Bitte einen Titel mit 2 bis 120 Zeichen eingeben.')
-  return t
-}
-
-export function pruefeBeschreibung(text) {
-  const t = typeof text === 'string' ? text.trim() : ''
-  if (t.length > 300) throw new Eingabefehler('Die Bildbeschreibung darf höchstens 300 Zeichen haben.')
-  return t
-}
-
-export class Eingabefehler extends Error {}
+export const pruefeTitel = (titel) => pruefeText(titel, { min: 2, max: 120, name: 'einen Titel' })
 
 const link = (id) => ({ sys: { type: 'Link', linkType: 'Asset', id } })
 export const mitFoto = (links = [], id) => (links.some((l) => l.sys.id === id) ? links : [...links, link(id)])
@@ -100,15 +89,6 @@ async function aendereFotos(albumId, aendern, versuche = 4) {
   }
 }
 
-async function warteAufVerarbeitung(assetId) {
-  for (let i = 0; i < 20; i += 1) {
-    const asset = await cma(`/assets/${assetId}`)
-    if (feld(asset.fields, 'file')?.url) return asset
-    await new Promise((r) => setTimeout(r, 500))
-  }
-  throw new Error('Contentful hat das Foto nicht rechtzeitig verarbeitet')
-}
-
 async function verlangeAlbum(albumId) {
   const eintrag = await cma(`/entries/${albumId}`)
   if (eintrag.sys.contentType.sys.id !== 'galleryImage' || eintrag.sys.archivedVersion) {
@@ -116,46 +96,16 @@ async function verlangeAlbum(albumId) {
   }
 }
 
-// Ein Foto, das nicht im Album gelandet ist, darf nicht öffentlich herumliegen
-async function raeumeAuf(assetId) {
-  try {
-    const asset = await cma(`/assets/${assetId}`)
-    let version = asset.sys.version
-    if (asset.sys.publishedVersion) version = (await cma(`/assets/${assetId}/published`, { method: 'DELETE' })).sys.version
-    await cma(`/assets/${assetId}/archived`, { method: 'PUT', version })
-  } catch (e) {
-    console.error(`Aufräumen von Foto ${assetId} fehlgeschlagen:`, e)
-  }
-}
-
-export async function fuegeFotoHinzu(albumId, { bytes, typ, dateiname, beschreibung, titel }) {
+export async function fuegeFotoHinzu(albumId, foto) {
   await verlangeAlbum(albumId)
-  const uploadId = await hochladen(bytes)
-  const asset = await cma('/assets', {
-    method: 'POST',
-    body: {
-      fields: {
-        title: lokal(titel),
-        description: lokal(beschreibung),
-        file: lokal({
-          contentType: typ,
-          fileName: dateiname,
-          uploadFrom: { sys: { type: 'Link', linkType: 'Upload', id: uploadId } },
-        }),
-      },
-    },
-  })
-  let fertig
+  const neu = await legeFotoAn(foto, { veroeffentlichen: true })
   try {
-    await cma(`/assets/${asset.sys.id}/files/${SPRACHE}/process`, { method: 'PUT', version: asset.sys.version })
-    fertig = await warteAufVerarbeitung(asset.sys.id)
-    await cma(`/assets/${asset.sys.id}/published`, { method: 'PUT', version: fertig.sys.version })
-    await aendereFotos(albumId, (links) => mitFoto(links, asset.sys.id))
+    await aendereFotos(albumId, (links) => mitFoto(links, neu.id))
   } catch (e) {
-    await raeumeAuf(asset.sys.id)
+    await raeumeAuf(neu.id) // ein Foto, das nicht im Album gelandet ist, darf nicht öffentlich herumliegen
     throw e
   }
-  return { id: asset.sys.id, url: `https:${feld(fertig.fields, 'file').url}`, beschreibung }
+  return neu
 }
 
 // Entfernen heißt: aus dem Album nehmen, Foto unveröffentlichen und archivieren (wiederherstellbar)
@@ -170,10 +120,7 @@ async function verlangeFotoImAlbum(albumId, assetId) {
 export async function entferneFoto(albumId, assetId) {
   await verlangeFotoImAlbum(albumId, assetId)
   await aendereFotos(albumId, (links) => ohneFoto(links, assetId))
-  const asset = await cma(`/assets/${assetId}`)
-  let version = asset.sys.version
-  if (asset.sys.publishedVersion) version = (await cma(`/assets/${assetId}/published`, { method: 'DELETE' })).sys.version
-  await cma(`/assets/${assetId}/archived`, { method: 'PUT', version })
+  await archiviere(assetId)
 }
 
 export async function beschreibeFoto(albumId, assetId, beschreibung) {

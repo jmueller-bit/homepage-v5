@@ -1,11 +1,10 @@
 import { useState } from 'react';
 import { verkleinere, dateiname } from './bild';
-import { ladeFotoHoch } from './adminApi';
 
 const STATUS = { wartet: 'wartet', verkleinert: 'wird vorbereitet …', laedt: 'wird hochgeladen …', fertig: 'fertig', fehler: 'Fehler' };
 
 // Fotos nacheinander hochladen: so bleibt das Handy reaktionsfähig und ein Fehler betrifft nur ein Foto
-function FotoUpload({ albumId, beiFoto }) {
+function FotoUpload({ senden, beiFoto }) {
   const [einwilligung, setEinwilligung] = useState(false);
   const [liste, setListe] = useState([]);
   const [laeuft, setLaeuft] = useState(false);
@@ -23,8 +22,7 @@ function FotoUpload({ albumId, beiFoto }) {
         setze(eintrag.nr, { status: 'verkleinert' });
         const blob = await verkleinere(eintrag.datei);
         setze(eintrag.nr, { status: 'laedt' });
-        const foto = await ladeFotoHoch(albumId, blob, { name: dateiname(eintrag.datei), beschreibung: '' },
-          (anteil) => setze(eintrag.nr, { anteil }));
+        const foto = await senden(blob, dateiname(eintrag.datei), (anteil) => setze(eintrag.nr, { anteil }));
         setze(eintrag.nr, { status: 'fertig', anteil: 1, datei: null });
         beiFoto(foto);
       } catch (e) {

@@ -1,0 +1,143 @@
+import { cma, feld, lokal } from './cma.js'
+import { Eingabefehler, istId, pruefeText } from './eingabe.js'
+import { veroeffentliche, archiviereWennUnbenutzt, istNewsFoto } from './assets.js'
+
+// --- Reine Hilfen (getestet in neuigkeiten.test.mjs) ---
+
+const absatz = (wert) => ({ nodeType: 'paragraph', data: {}, content: [{ nodeType: 'text', value: wert, marks: [], data: {} }] })
+const fotoBlock = (id) => ({ nodeType: 'embedded-asset-block', data: { target: { sys: { type: 'Link', linkType: 'Asset', id } } }, content: [] })
+
+// Text (jede Zeile ein Absatz) und Fotos (am Ende) als Contentful-Rich-Text
+export function zuRichText(text, fotoIds) {
+  const absaetze = text.split(/\n+/).map((z) => z.trim()).filter(Boolean).map(absatz)
+  return { nodeType: 'document', data: {}, content: [...absaetze, ...fotoIds.map(fotoBlock)] }
+}
+
+// Nur „einfache“ Beiträge (Absätze ohne Formatierung + Fotos) sind hier bearbeitbar – sonst ginge Formatierung verloren
+export function vonRichText(doc) {
+  const knoten = doc?.content || []
+  const einfacherAbsatz = (n) =>
+    n.nodeType === 'paragraph' && n.content.every((t) => t.nodeType === 'text' && !(t.marks || []).length && !(t.value || '').includes('\n'))
+  const einfach = knoten.every((n) => einfacherAbsatz(n) || n.nodeType === 'embedded-asset-block')
+  return {
+    einfach,
+    text: knoten.filter((n) => n.nodeType === 'paragraph').map((n) => n.content.map((t) => t.value || '').join('')).filter((z) => z.trim()).join('\n\n'),
+    fotoIds: knoten.filter((n) => n.nodeType === 'embedded-asset-block').map((n) => n.data.target.sys.id),
+  }
+}
+
+const DATUM = /^\d{4}-\d{2}-\d{2}$/
+export function pruefeBeitrag({ titel, datum, text, fotos }) {
+  if (typeof datum !== 'string' || !DATUM.test(datum) || Number.isNaN(Date.parse(datum))) throw new Eingabefehler('Bitte ein gültiges Datum wählen.')
+  if (!Array.isArray(fotos) || fotos.length > 30 || !fotos.every(istId)) throw new Eingabefehler('Ungültige Fotos.')
+  return {
+    titel: pruefeText(titel, { min: 2, max: 150, name: 'einen Titel' }),
+    datum,
+    text: pruefeText(text, { min: 1, max: 20000, name: 'einen Text' }),
+    fotos: [...new Set(fotos)],
+  }
+}
+
+export function zuBeitrag(eintrag, assets = new Map()) {
+  const { einfach, text, fotoIds } = vonRichText(feld(eintrag.fields, 'inhalt'))
+  return {
+    id: eintrag.sys.id,
+    titel: feld(eintrag.fields, 'titel') || '(ohne Titel)',
+    datum: feld(eintrag.fields, 'datum')?.slice(0, 10) || eintrag.sys.createdAt.slice(0, 10),
+    veroeffentlicht: !!eintrag.sys.publishedVersion,
+    einfach,
+    text,
+    fotos: fotoIds.map((id) => {
+      const url = feld(assets.get(id)?.fields, 'file')?.url
+      return { id, url: url ? `https:${url}` : null, beschreibung: feld(assets.get(id)?.fields, 'description') || '' }
+    }),
+  }
+}
+
+// --- Contentful-Abläufe ---
+
+async function ladeAssets(ids) {
+  if (!ids.length) return new Map()
+  const daten = await cma(`/assets?sys.id[in]=${ids.slice(0, 100).join(',')}&limit=100`)
+  return new Map(daten.items.map((a) => [a.sys.id, a]))
+}
+
+async function holeEintrag(id) {
+  const eintrag = await cma(`/entries/${id}`)
+  if (eintrag.sys.contentType.sys.id !== 'newsArtikel' || eintrag.sys.archivedVersion) throw new Eingabefehler('Beitrag nicht gefunden.')
+  return eintrag
+}
+
+export async function listeBeitraege() {
+  const daten = await cma('/entries?content_type=newsArtikel&order=-fields.datum,-sys.createdAt&limit=200&sys.archivedAt[exists]=false')
+  return daten.items.map((e) => ({ ...zuBeitrag(e), text: undefined, fotos: undefined }))
+}
+
+export async function holeBeitrag(id) {
+  const eintrag = await holeEintrag(id)
+  const ids = vonRichText(feld(eintrag.fields, 'inhalt')).fotoIds
+  return zuBeitrag(eintrag, await ladeAssets(ids))
+}
+
+// Nur Fotos, die schon im Beitrag stehen oder hier für Neuigkeiten hochgeladen wurden – sonst könnte man
+// fremde Entwürfe veröffentlichen oder später archivieren
+async function pruefeFotos(neu, bisher = []) {
+  const fremd = neu.filter((f) => !bisher.includes(f))
+  const assets = await ladeAssets(fremd)
+  if (!fremd.every((f) => istNewsFoto(assets.get(f)))) throw new Eingabefehler('Ein Foto ist ungültig. Bitte neu hochladen.')
+}
+
+async function veroeffentlicheFotos(ids) {
+  for (const id of ids) await veroeffentliche(id)
+}
+
+// Nur selbst hochgeladene News-Fotos archivieren, und nur wenn sie sonst nirgends vorkommen
+async function raeumeFotosAuf(ids, ausser) {
+  const assets = await ladeAssets(ids)
+  for (const id of ids) if (istNewsFoto(assets.get(id))) await archiviereWennUnbenutzt(id, ausser)
+}
+
+const felder = (beitrag, bisher = {}) => ({
+  ...bisher,
+  titel: lokal(beitrag.titel, bisher.titel),
+  datum: lokal(beitrag.datum, bisher.datum),
+  inhalt: lokal(zuRichText(beitrag.text, beitrag.fotos), bisher.inhalt),
+})
+
+// Neuer Beitrag geht sofort online (so beschlossen); Vorschau und Titelbild ergänzt die Website selbst.
+// Reihenfolge: Eintrag speichern, dann Fotos und Eintrag veröffentlichen – so bleibt bei einem Fehler kein Foto verwaist öffentlich
+export async function legeBeitragAn(beitrag) {
+  await pruefeFotos(beitrag.fotos)
+  const eintrag = await cma('/entries', {
+    method: 'POST',
+    kopf: { 'x-contentful-content-type': 'newsArtikel' },
+    body: { fields: felder(beitrag) },
+  })
+  await veroeffentlicheFotos(beitrag.fotos)
+  await cma(`/entries/${eintrag.sys.id}/published`, { method: 'PUT', version: eintrag.sys.version })
+  return { id: eintrag.sys.id }
+}
+
+export async function aendereBeitrag(id, beitrag) {
+  const eintrag = await holeEintrag(id)
+  const alt = vonRichText(feld(eintrag.fields, 'inhalt'))
+  if (!alt.einfach) throw new Eingabefehler('Dieser Beitrag hat Formatierungen und kann nur in Contentful bearbeitet werden.')
+  await pruefeFotos(beitrag.fotos, alt.fotoIds)
+  const neu = await cma(`/entries/${id}`, { method: 'PUT', version: eintrag.sys.version, body: { fields: felder(beitrag, eintrag.fields) } })
+  // Ein in Contentful bewusst offline genommener Beitrag bleibt offline
+  if (eintrag.sys.publishedVersion) {
+    await veroeffentlicheFotos(beitrag.fotos)
+    await cma(`/entries/${id}/published`, { method: 'PUT', version: neu.sys.version })
+  }
+  await raeumeFotosAuf(alt.fotoIds.filter((f) => !beitrag.fotos.includes(f)), id)
+  return { id }
+}
+
+// Von der Seite nehmen: unveröffentlichen und archivieren; Fotos nur, wenn sie sonst nirgends vorkommen
+export async function entferneBeitrag(id) {
+  const eintrag = await holeEintrag(id)
+  let version = eintrag.sys.version
+  if (eintrag.sys.publishedVersion) version = (await cma(`/entries/${id}/published`, { method: 'DELETE' })).sys.version
+  await cma(`/entries/${id}/archived`, { method: 'PUT', version })
+  await raeumeFotosAuf(vonRichText(feld(eintrag.fields, 'inhalt')).fotoIds, id)
+}

@@ -1,5 +1,5 @@
 import { verlangeSitzung, gleicheHerkunft, json } from './sitzung.js'
-import { Eingabefehler } from './alben.js'
+import { Eingabefehler } from './eingabe.js'
 import { CmaFehler } from './cma.js'
 
 // Gemeinsamer Schutz für Admin-Routen: Herkunft (bei schreibenden Anfragen), Anmeldung, Rolle, Fehlerantworten

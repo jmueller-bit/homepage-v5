@@ -26,12 +26,21 @@ export const neuesAlbum = (titel) => anfrage('/api/alben', { method: 'POST', bod
 export const beschreibeFoto = (album, foto, beschreibung) => anfrage('/api/foto', { method: 'PUT', body: { album, foto, beschreibung } })
 export const entferneFoto = (album, foto) => anfrage('/api/foto', { method: 'DELETE', body: { album, foto } })
 
+export const ladeBeitraege = () => anfrage('/api/neuigkeiten')
+export const ladeBeitrag = (id) => anfrage(`/api/neuigkeiten?id=${encodeURIComponent(id)}`)
+export const speichereBeitrag = (beitrag) => anfrage('/api/neuigkeiten', { method: beitrag.id ? 'PUT' : 'POST', body: beitrag })
+export const entferneBeitrag = (id) => anfrage('/api/neuigkeiten', { method: 'DELETE', body: { id } })
+
+// Foto ins Album (sofort online) bzw. für einen Beitrag (online erst mit dem Speichern des Beitrags)
+export const fotoInsAlbum = (album) => (blob, name, beiFortschritt) => sendeFoto('/api/foto', { album, name }, blob, beiFortschritt)
+export const fotoFuerBeitrag = (blob, name, beiFortschritt) => sendeFoto('/api/news-foto', { name }, blob, beiFortschritt)
+
 // XMLHttpRequest statt fetch, weil nur so der Upload-Fortschritt sichtbar wird
-export function ladeFotoHoch(album, blob, { name, beschreibung }, beiFortschritt) {
-  const p = new URLSearchParams({ album, name, beschreibung, einwilligung: 'ja' })
+function sendeFoto(pfad, angaben, blob, beiFortschritt) {
+  const p = new URLSearchParams({ ...angaben, beschreibung: '', einwilligung: 'ja' })
   return new Promise((ok, fehler) => {
     const xhr = new XMLHttpRequest()
-    xhr.open('POST', `/api/foto?${p}`)
+    xhr.open('POST', `${pfad}?${p}`)
     xhr.setRequestHeader('content-type', blob.type)
     xhr.upload.onprogress = (e) => e.lengthComputable && beiFortschritt(e.loaded / e.total)
     xhr.onload = () => {
