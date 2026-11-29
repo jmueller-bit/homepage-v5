@@ -159,7 +159,10 @@
 }
 
 .admin-foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-sm); }
-.admin-foto label { display: grid; gap: 4px; font-size: 0.875rem; color: var(--ink-muted); }
+.admin-beschreibung { display: grid; gap: 6px; }
+.admin-beschreibung label { font-size: 0.875rem; color: var(--ink-muted); }
+.admin-beschreibung input { width: 100%; font-size: 1rem; } /* ab 16 px zoomt iOS beim Tippen nicht */
+.admin-speichern { justify-self: start; }
 .admin-foto-fuss { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .admin-status { font-size: 0.875rem; color: var(--ink-muted); }
 

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import AdminRahmen from './AdminRahmen';
 import FotoUpload from './FotoUpload';
@@ -8,17 +8,25 @@ function Foto({ albumId, foto, beiEntfernt, beiFehler }) {
   const [text, setText] = useState(foto.beschreibung);
   const [gespeichert, setGespeichert] = useState(foto.beschreibung);
   const [status, setStatus] = useState('');
+  const laeuft = useRef(false); // Tippen auf „Speichern“ löst auch Verlassen des Feldes aus: nur einmal senden
 
-  const speichern = async () => {
-    if (text.trim() === gespeichert) return;
+  const geaendert = text.trim() !== gespeichert;
+
+  // Ein eigener Knopf und die Eingabetaste speichern: auf manchen Handys feuert das Verlassen des Feldes nicht
+  const speichern = async (e) => {
+    e?.preventDefault();
+    if (!geaendert || laeuft.current) return;
+    laeuft.current = true;
     setStatus('speichert …');
     try {
       await beschreibeFoto(albumId, foto.id, text);
       setGespeichert(text.trim());
       setStatus('gespeichert');
-    } catch (e) {
+    } catch (err) {
       setStatus('');
-      beiFehler(e.message);
+      beiFehler(err.message);
+    } finally {
+      laeuft.current = false;
     }
   };
 
@@ -37,11 +45,12 @@ function Foto({ albumId, foto, beiEntfernt, beiFehler }) {
   return (
     <li className="admin-foto">
       <img src={`${foto.url}?w=500&fm=webp`} alt={gespeichert} loading="lazy" />
-      <label>
-        <span>Was ist zu sehen?</span>
-        <input value={text} onChange={(e) => setText(e.target.value)} onBlur={speichern} maxLength={300}
-          placeholder="z. B. Kinder bauen ein Insektenhotel" />
-      </label>
+      <form className="admin-beschreibung" onSubmit={speichern}>
+        <label htmlFor={`beschreibung-${foto.id}`}>Was ist zu sehen?</label>
+        <input id={`beschreibung-${foto.id}`} value={text} onChange={(e) => { setText(e.target.value); setStatus(''); }}
+          onBlur={() => speichern()} maxLength={300} enterKeyHint="done" placeholder="z. B. Kinder bauen ein Insektenhotel" />
+        {geaendert && <button type="submit" className="btn btn-primary admin-speichern">Beschreibung speichern</button>}
+      </form>
       <div className="admin-foto-fuss">
         <span className="admin-status" aria-live="polite">{status}</span>
         <button type="button" className="admin-entfernen" onClick={entfernen}>Entfernen</button>
