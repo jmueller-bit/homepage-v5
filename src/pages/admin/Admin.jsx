@@ -4,9 +4,9 @@ import AdminRahmen from './AdminRahmen';
 const BEREICHE = [
   { titel: 'Fotoalben', text: 'Fotos vom Handy hochladen, Alben anlegen und ergänzen', rollen: ['lehrer', 'admin'], pfad: '/admin/alben' },
   { titel: 'Neuigkeiten', text: 'Beiträge schreiben, ändern, von der Seite nehmen', rollen: ['lehrer', 'admin'], pfad: '/admin/neuigkeiten' },
-  { titel: 'Termine', text: 'Termine für die Startseite eintragen', rollen: ['lehrer', 'admin'] },
-  { titel: 'Team', text: 'Personen und Porträts pflegen', rollen: ['admin'] },
-  { titel: 'Zugänge', text: 'Lehrer:innen freigeben oder Zugang entziehen', rollen: ['admin'] },
+  { titel: 'Termine', text: 'Termine für die Startseite eintragen', rollen: ['lehrer', 'admin'], pfad: '/admin/termine' },
+  { titel: 'Team', text: 'Personen und Porträts pflegen', rollen: ['admin'], pfad: '/admin/team' },
+  { titel: 'Zugänge', text: 'Lehrer:innen freigeben oder Zugang entziehen', rollen: ['admin'], pfad: '/admin/zugaenge' },
 ];
 
 function Admin() {

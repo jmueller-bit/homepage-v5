@@ -31,9 +31,15 @@ export const ladeBeitrag = (id) => anfrage(`/api/neuigkeiten?id=${encodeURICompo
 export const speichereBeitrag = (beitrag) => anfrage('/api/neuigkeiten', { method: beitrag.id ? 'PUT' : 'POST', body: beitrag })
 export const entferneBeitrag = (id) => anfrage('/api/neuigkeiten', { method: 'DELETE', body: { id } })
 
+// Einfache Eintragsarten: termine, team, zugaenge
+export const ladeListe = (art) => anfrage(`/api/${art}`)
+export const speichere = (art, daten) => anfrage(`/api/${art}`, { method: daten.id ? 'PUT' : 'POST', body: daten })
+export const entferne = (art, id) => anfrage(`/api/${art}`, { method: 'DELETE', body: { id } })
+
 // Foto ins Album (sofort online) bzw. für einen Beitrag (online erst mit dem Speichern des Beitrags)
 export const fotoInsAlbum = (album) => (blob, name, beiFortschritt) => sendeFoto('/api/foto', { album, name }, blob, beiFortschritt)
 export const fotoFuerBeitrag = (blob, name, beiFortschritt) => sendeFoto('/api/news-foto', { name }, blob, beiFortschritt)
+export const fotoFuerTeam = (blob, name, beiFortschritt) => sendeFoto('/api/news-foto', { name, zweck: 'team' }, blob, beiFortschritt)
 
 // XMLHttpRequest statt fetch, weil nur so der Upload-Fortschritt sichtbar wird
 function sendeFoto(pfad, angaben, blob, beiFortschritt) {

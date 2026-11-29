@@ -61,12 +61,14 @@ export async function legeFotoAn({ bytes, typ, dateiname, beschreibung, titel },
   }
 }
 
-// Fotos aus der Verwaltung für Neuigkeiten tragen dieses Präfix im Dateinamen (vom Server gesetzt, nicht fälschbar)
-export const NEWS_PRAEFIX = 'neuigkeit-'
-export const istNewsFoto = (asset) => {
+// Fotos aus der Verwaltung tragen je Zweck ein Präfix im Dateinamen (vom Server gesetzt, nicht fälschbar)
+export const PRAEFIX = { neuigkeit: 'neuigkeit-', team: 'team-' }
+export const NEWS_PRAEFIX = PRAEFIX.neuigkeit
+export const istEigenesFoto = (asset, praefix) => {
   const datei = feld(asset?.fields, 'file')
-  return !!datei?.fileName?.startsWith(NEWS_PRAEFIX) && datei.contentType?.startsWith('image/') && !asset.sys.archivedVersion
+  return !!datei?.fileName?.startsWith(praefix) && !!datei.contentType?.startsWith('image/') && !asset.sys.archivedVersion
 }
+export const istNewsFoto = (asset) => istEigenesFoto(asset, PRAEFIX.neuigkeit)
 
 export async function veroeffentliche(assetId) {
   const asset = await cma(`/assets/${assetId}`)

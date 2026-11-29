@@ -27,6 +27,9 @@ const AdminAlben = lazy(() => import('./pages/admin/Alben'));
 const AdminAlbum = lazy(() => import('./pages/admin/Album'));
 const AdminNeuigkeiten = lazy(() => import('./pages/admin/Neuigkeiten'));
 const AdminBeitrag = lazy(() => import('./pages/admin/Beitrag'));
+const AdminTermine = lazy(() => import('./pages/admin/Termine'));
+const AdminTeam = lazy(() => import('./pages/admin/Team'));
+const AdminZugaenge = lazy(() => import('./pages/admin/Zugaenge'));
 const NichtGefunden = lazy(() => import('./pages/NichtGefunden'));
 const Sitemap = lazy(() => import('./pages/Sitemap'));
 const Philosophie = lazy(() => import('./pages/Philosophie'));
@@ -70,6 +73,9 @@ function App() {
             <Route path="/admin/alben/:id" element={<AdminAlbum />} />
             <Route path="/admin/neuigkeiten" element={<AdminNeuigkeiten />} />
             <Route path="/admin/neuigkeiten/:id" element={<AdminBeitrag />} />
+            <Route path="/admin/termine" element={<AdminTermine />} />
+            <Route path="/admin/team" element={<AdminTeam />} />
+            <Route path="/admin/zugaenge" element={<AdminZugaenge />} />
             <Route path="*" element={<NichtGefunden />} />
           </Routes>
           </Suspense>

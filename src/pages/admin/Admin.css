@@ -208,3 +208,32 @@
 .admin-editor textarea { line-height: 1.6; resize: vertical; }
 .admin-unterkopf { margin-top: 32px; font-size: 1.35rem; }
 .admin-aktionen { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 24px; }
+
+.admin-zeilen { list-style: none; border-top: 1px solid var(--rule); margin-bottom: 24px; }
+.admin-zeilen li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  align-items: center;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--rule);
+}
+.admin-zeilen li > div:first-of-type { display: grid; gap: 2px; flex: 1 1 240px; }
+.admin-zeilen span { font-size: 0.9rem; color: var(--ink-muted); }
+.admin-zeilen .ist-vergangen { opacity: 0.6; }
+.admin-zeile-knoepfe { display: flex; gap: 8px; flex-wrap: wrap; }
+.admin-zeile-knoepfe .btn { min-height: var(--tap); }
+.admin-mini { width: 48px; height: 48px; flex: none; border-radius: 50%; object-fit: cover; }
+.admin-portraet { width: 150px; height: 150px; border-radius: var(--radius); object-fit: cover; }
+.admin-editor input[type="email"],
+.admin-editor input[type="number"] {
+  min-height: var(--tap);
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 1rem;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+}
+.admin-editor input[type="number"] { justify-self: start; width: 8em; }
+.admin-editor > h3.admin-unterkopf { font-size: 1.15rem; }
