@@ -27,6 +27,7 @@ node src/lib/feder.test.mjs         # Feder-Animation, Schwung-Projektion, Gummi
 node api/_lib/sitzung.test.mjs      # Admin: Sitzungs-Cookie, Herkunft, Rollenprüfung
 node api/_lib/redakteure.test.mjs   # Admin: wer bekommt welche Rolle
 node api/_lib/alben.test.mjs        # Admin: Fotoalben – Eingaben prüfen, Fotoliste ändern
+node api/_lib/cma.test.mjs          # Admin: bei Contentful-Limit (429) warten und wiederholen
 ```
 
 ## Umgebungsvariablen

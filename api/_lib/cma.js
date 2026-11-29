@@ -16,9 +16,20 @@ export class CmaFehler extends Error {
   }
 }
 
+// Contentful erlaubt nur wenige Anfragen pro Sekunde; bei 429 so lange warten, wie der Server sagt, dann erneut
+const VERSUCHE_429 = 4
+export async function mitWiederholung(senden, warte = (ms) => new Promise((r) => setTimeout(r, ms))) {
+  for (let versuch = 0; ; versuch += 1) {
+    const antwort = await senden()
+    if (antwort.status !== 429 || versuch >= VERSUCHE_429) return antwort
+    const sekunden = Number(antwort.headers.get('x-contentful-ratelimit-reset')) || 2 ** versuch
+    await warte(Math.min(sekunden, 10) * 1000 + Math.random() * 250)
+  }
+}
+
 export async function cma(pfad, { method = 'GET', body, version, kopf = {} } = {}) {
   const { token, url } = basis()
-  const antwort = await fetch(`${url}${pfad}`, {
+  const antwort = await mitWiederholung(() => fetch(`${url}${pfad}`, {
     method,
     headers: {
       authorization: `Bearer ${token}`,
@@ -27,7 +38,7 @@ export async function cma(pfad, { method = 'GET', body, version, kopf = {} } = {
       ...kopf,
     },
     body: body === undefined ? undefined : JSON.stringify(body),
-  })
+  }))
   if (!antwort.ok) throw new CmaFehler(antwort.status, await antwort.text())
   return antwort.status === 204 ? null : antwort.json()
 }
@@ -35,11 +46,11 @@ export async function cma(pfad, { method = 'GET', body, version, kopf = {} } = {
 // Rohe Bilddaten in Contentfuls Upload-Speicher legen; liefert die Upload-ID
 export async function hochladen(bytes) {
   const { token, space } = basis()
-  const antwort = await fetch(`https://upload.contentful.com/spaces/${space}/uploads`, {
+  const antwort = await mitWiederholung(() => fetch(`https://upload.contentful.com/spaces/${space}/uploads`, {
     method: 'POST',
     headers: { authorization: `Bearer ${token}`, 'content-type': 'application/octet-stream' },
     body: bytes,
-  })
+  }))
   if (!antwort.ok) throw new CmaFehler(antwort.status, await antwort.text())
   return (await antwort.json()).sys.id
 }
