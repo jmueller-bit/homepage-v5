@@ -121,7 +121,7 @@ export const getTeamMembers = async (limit = 50) => {
     }).sort((a, b) => a.order - b.order)
   } catch (error) {
     console.error('Error fetching team members:', error)
-    return []
+    throw error
   }
 }
 

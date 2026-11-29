@@ -3,11 +3,9 @@ import { getTeamMembers } from '../services/contentful';
 import { documentToReactComponents } from '@contentful/rich-text-react-renderer';
 import './Team.css';
 import PageLayout from '../components/PageLayout';
-import { TEAM } from '../data/bilder';
-import { mergeTeam } from '../data/team';
 
 function Team() {
-  const [team, setTeam] = useState([]);
+  const [team, setTeam] = useState(null);
   const [error, setError] = useState(null);
   const [selectedMember, setSelectedMember] = useState(null);
 
@@ -45,8 +43,8 @@ function Team() {
     };
   }, [selectedMember]);
 
-  // Team laut Live-Seite sofort zeigen; Contentful-Einträge ersetzen gleichnamige Personen
-  const mitglieder = error ? TEAM : mergeTeam(team, TEAM);
+  // Einzige Quelle ist Contentful (gepflegt unter /admin/team)
+  const mitglieder = team || [];
 
   const openModal = (member) => {
     setSelectedMember(member);
@@ -69,6 +67,8 @@ function Team() {
         jeweiligen Altersgruppe eingehen.
       </p>
 
+        {error && <p className="hinweis" role="alert">{error}. Bitte später noch einmal versuchen.</p>}
+        {!team && !error && <p>Das Team wird geladen …</p>}
         <ul className="team-grid">
           {mitglieder.map((member) => (
             <li key={member.id}>

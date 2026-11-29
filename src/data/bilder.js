@@ -199,59 +199,6 @@ export const FAMILIENWORKSHOP = {
   h: 1024
 };
 
-// Team laut Live-Seite (docs/analyse/inhalte/team-4.md); Fallback, solange Contentful leer ist
-export const TEAM = [
-  {
-    id: 'angelika-leb',
-    name: 'Angelika Leb',
-    titel: 'BEd',
-    role: 'Campus- und Schulleiterin, fächerübergreifende Projekte',
-    foto: '/images/alz/team/angelika-leb'
-  },
-  {
-    id: 'jutta-hoebartner',
-    name: 'Jutta Höbartner',
-    titel: 'DI, BEd',
-    role: 'Vorstand Pädagogik & Entwicklung, Gründerin des ALZ',
-    foto: '/images/alz/team/jutta-hoebartner'
-  },
-  {
-    id: 'johannes-el-gabi',
-    name: 'Johannes El Gabi',
-    titel: '',
-    role: 'Geschichte, Technik',
-    foto: '/images/alz/team/johannes-el-gabi'
-  },
-  {
-    id: 'ulrike-fuchs',
-    name: 'Ulrike Fuchs',
-    titel: '',
-    role: 's’Gschäftl, Garten, Kreativ',
-    foto: '/images/alz/team/ulrike-fuchs'
-  },
-  {
-    id: 'nicola-petrisic',
-    name: 'Nicola Petrisic',
-    titel: '',
-    role: 'Fächerübergreifende Kreativprojekte, Kunsttechniken, Going-Out-Projekte, Lernen in und mit der Natur',
-    foto: '/images/alz/team/nicola-petrisic'
-  },
-  {
-    id: 'alexandra-grohs',
-    name: 'Alexandra Grohs',
-    titel: '',
-    role: 'Sportlehrerin',
-    foto: '/images/alz/team/alexandra-grohs'
-  },
-  {
-    id: 'christel-klein',
-    name: 'Christel Klein',
-    titel: '',
-    role: 'Office Management',
-    foto: '/images/alz/team/christel-klein'
-  }
-];
-
 // Schwarz-Weiß-Kopfbilder der alten Startseite (Logolinien im Bild), 1240 × 386 px
 export const BAND = {
   lesen: { src: '/images/alz/band/lesen', alt: 'Mädchen mit geschminktem Hundegesicht liest im Klassenraum' },
