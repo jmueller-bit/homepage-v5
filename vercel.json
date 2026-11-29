@@ -18,5 +18,10 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/foto.js": {
+      "maxDuration": 60
+    }
+  }
 }

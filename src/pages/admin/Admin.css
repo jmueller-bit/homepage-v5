@@ -56,3 +56,120 @@
   font-size: 0.875rem;
   color: var(--ink-muted);
 }
+
+.admin-kachel-link { color: var(--ink); text-decoration: none; }
+.admin-kachel-link::after { content: ' →'; color: var(--accent); }
+.admin-bereiche li:has(.admin-kachel-link) { position: relative; }
+.admin-kachel-link::before { content: ''; position: absolute; inset: 0; }
+
+.admin-zurueck { display: inline-flex; min-height: var(--tap); align-items: center; margin-bottom: 8px; }
+
+.admin-formular { display: grid; gap: 8px; margin-bottom: 40px; }
+.admin-formular label { font-weight: 700; }
+.admin-zeile { display: flex; flex-wrap: wrap; gap: 12px; }
+.admin-zeile input { flex: 1 1 260px; }
+
+.admin input:not([type]),
+.admin input[type="text"] {
+  min-height: var(--tap);
+  padding: 10px 14px;
+  font: inherit;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+}
+
+.admin-alben {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.admin-alben a {
+  display: grid;
+  gap: 6px;
+  padding-bottom: 16px;
+  color: var(--ink);
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.admin-alben img,
+.admin-leer {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--paper-deep);
+}
+
+.admin-leer { display: grid; place-items: center; color: var(--ink-muted); }
+.admin-alben strong, .admin-alben span:last-child { padding: 0 16px; }
+.admin-alben span:last-child { font-size: 0.875rem; color: var(--ink-muted); }
+
+.admin-album-titel { margin-bottom: 4px; }
+.admin-hinweis { color: var(--ink-muted); margin-bottom: 24px; }
+
+.admin-upload {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  padding: 24px;
+  margin-bottom: 32px;
+  background: var(--gruen-tint);
+  border-radius: var(--radius);
+}
+
+.admin-einwilligung { display: flex; gap: 12px; align-items: flex-start; max-width: 40em; }
+.admin-einwilligung input { width: 24px; height: 24px; flex: none; margin-top: 2px; }
+.admin-waehlen { cursor: pointer; }
+.admin-waehlen.ist-gesperrt { opacity: 0.5; cursor: not-allowed; }
+.admin-waehlen:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.admin-warteschlange { list-style: none; display: grid; gap: 8px; width: 100%; }
+.admin-warteschlange li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px;
+  gap: 4px 12px;
+  align-items: center;
+  font-size: 0.95rem;
+}
+.admin-warteschlange li > span:last-child { grid-column: 1 / -1; color: var(--ink-muted); }
+.admin-warteschlange .ist-fehler > span:last-child { color: var(--accent); }
+.admin-dateiname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.admin-warteschlange progress { width: 100%; accent-color: var(--logo-gruen); }
+
+.admin-fotos {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.admin-foto {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+
+.admin-foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-sm); }
+.admin-foto label { display: grid; gap: 4px; font-size: 0.875rem; color: var(--ink-muted); }
+.admin-foto-fuss { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.admin-status { font-size: 0.875rem; color: var(--ink-muted); }
+
+.admin-entfernen {
+  min-height: var(--tap);
+  padding: 0 12px;
+  font: inherit;
+  color: var(--accent);
+  background: none;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
