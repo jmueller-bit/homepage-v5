@@ -86,6 +86,8 @@
   width: 100%;
 }
 
+.termin .ist-platzhalter { visibility: hidden; }
+
 .home-plaetze {
   font-weight: 700;
   color: var(--green-text);

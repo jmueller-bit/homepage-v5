@@ -38,9 +38,9 @@ const Verein = lazy(() => import('./pages/Verein'));
 import Footer from './components/Footer';
 import MobileActionBar from './components/MobileActionBar';
 
-function App() {
+// Ohne Router: im Browser mit BrowserRouter (App), beim Vorrendern mit StaticRouter (src/prerender.jsx)
+export function AppInhalt() {
   return (
-    <Router>
       <div className="app">
         <Header />
         <main>
@@ -84,6 +84,13 @@ function App() {
         <MobileActionBar />
         <Analytics />
       </div>
+  );
+}
+
+function App() {
+  return (
+    <Router>
+      <AppInhalt />
     </Router>
   );
 }

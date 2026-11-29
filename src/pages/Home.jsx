@@ -11,6 +11,7 @@ import LogoFormen from '../components/LogoFormen';
 import { ALBEN, FAMILIENWORKSHOP, BAND } from '../data/bilder';
 import BildBand from '../components/BildBand';
 import PageMeta from '../components/PageMeta';
+import { useImBrowser } from '../hooks/useImBrowser';
 
 // Alle Inhalte: docs/analyse/inhalte/ (Live-Seite), nichts erfunden
 
@@ -28,6 +29,20 @@ const finde = (id) => ALBEN.flatMap((a) => a.bilder).find((b) => b.src.endsWith(
 const EINBLICKE = ['exkursion-03', 'tdot-16', 'exkursion-10'].map(finde);
 
 function TerminKarte({ id, termine }) {
+  const imBrowser = useImBrowser();
+  // Der nächste Termin hängt vom heutigen Datum ab: erst im Browser bestimmen, nicht beim Vorrendern
+  // Platzhalter mit gleicher Höhe, damit beim Einsetzen nichts springt
+  if (!imBrowser) {
+    return (
+      <aside className="termin" aria-labelledby={id} aria-busy="true">
+        <h2 id={id} className="termin-titel">Nächster Kennenlern-Termin</h2>
+        <p className="termin-name">&nbsp;</p>
+        <p className="termin-datum">&nbsp;</p>
+        <p className="termin-meta">&nbsp;</p>
+        <span className="btn btn-primary ist-platzhalter" aria-hidden="true">Teilnahme anfragen</span>
+      </aside>
+    );
+  }
   const termin = getNaechsterTermin(new Date(), termine);
 
   if (!termin) {

@@ -10,7 +10,7 @@ Homepage des Astrid Lindgren Zentrums (ALZ): React 19 + Vite 7 SPA, plain JavaSc
 
 ```bash
 npm run dev       # Vite-Dev-Server
-npm run build     # Produktions-Build nach dist/
+npm run build     # Produktions-Build nach dist/, danach Vorrendern (scripts/prerender.mjs)
 npm run lint      # ESLint (flat config, eslint.config.js)
 npm run preview   # Build lokal ansehen
 npm run deploy    # vercel --prod
@@ -29,6 +29,8 @@ node api/_lib/alben.test.mjs        # Admin: Fotoalben – Eingaben prüfen, Fot
 node api/_lib/cma.test.mjs          # Admin: bei Contentful-Limit (429) warten und wiederholen
 node api/_lib/neuigkeiten.test.mjs  # Admin: Rich Text <-> Absätze, Beitrag prüfen
 node api/_lib/stufe4.test.mjs       # Admin: Termine, Team, Zugänge prüfen
+node scripts/prerender-lib.test.mjs # Vorrendern: Kopf-Tags verschieben, Sitemap
+node scripts/prerender-dist.test.mjs # nach npm run build: jede Seite als HTML mit Titel, Text, Canonical
 ```
 
 ## Umgebungsvariablen
@@ -48,7 +50,8 @@ Verwaltung (`/admin`) braucht zusätzlich, nur am Server (ohne `VITE_`, nie ins 
 - **Contentful-Modell (Space alz-home)**: Neuigkeit (`newsArtikel`, Pflicht nur Titel + Inhalt), Fotoalbum (`galleryImage`), Teammitglied (`teamMitglied`), Stellenanzeige (`stellen`), Termin (`termin`), Redakteur:in (`redakteur`: name, email – Freigabe für `/admin`). Feld-IDs sind deutsch und klein. `schuleEvent` ist ein Altbestand und wird nicht abgefragt. Anleitung für Lehrer:innen (Verwaltung unter `/admin`): `docs/ANLEITUNG-LEHRER.md`.
 - **Datenfluss News**: `useNewsArticles` / `useNewsArticle` (in `src/hooks/`) → Service → Mapper; Lade-/Fehlerzustände über `NewsSkeleton` und `NewsError`. Team, Gallery und Stellen rufen den Service direkt in der Seite auf. Die Teamseite zeigt nur Contentful (keine feste Liste mehr).
 - **Verwaltung**: `/admin` (lazy, `noindex`, eigenes Manifest `public/admin.webmanifest` für „Zum Home-Bildschirm“) meldet mit Google an. `api/` sind Vercel Functions als Web-Handler (`export function GET/POST(request)`); lokal führt sie ein Plugin in `vite.config.js` aus. `api/_lib/sitzung.js`: Google-ID-Token prüfen (jose), Sitzung als HS256-JWT im HttpOnly-Cookie, Origin-Prüfung für POST, `verlangeSitzung(request, rollen)` für jede Admin-Route (schlägt die Rolle jedes Mal neu nach). Rollen: `admin` nur aus `ADMIN_EMAILS`, `lehrer` aus veröffentlichten Contentful-Einträgen vom Typ `redakteur` (Feld `email`). Löschen heißt in der Verwaltung immer: Veröffentlichung aufheben und archivieren. Schreibende Routen nutzen `geschuetzt()` aus `api/_lib/route.js` und die Management API über `api/_lib/cma.js` (Standardsprache `en-US`). Fotoalben: `api/alben.js` (GET Liste/`?id=`, POST anlegen), `api/foto.js` (POST Upload als Rohdaten mit `?album=&name=&einwilligung=ja`, PUT Beschreibung, DELETE entfernen); der Browser verkleinert Fotos vorher auf 2400 px JPEG (`src/pages/admin/bild.js`), weil Vercel höchstens 4,5 MB je Anfrage annimmt. Neue Alben bleiben Entwurf bis zum ersten Foto (`bild` ist Pflichtfeld). Foto-Upload, Veröffentlichen und Archivieren gemeinsam in `api/_lib/assets.js`, Eingabeprüfung in `api/_lib/eingabe.js`. Neuigkeiten: `api/neuigkeiten.js` (GET/POST/PUT/DELETE) und `api/news-foto.js` (Foto bleibt Entwurf, bis der Beitrag gespeichert wird). Der Editor kennt nur Absätze und Fotos; Beiträge mit Formatierung (Fett, Listen, Links …) sind in `/admin` nur lesbar bzw. entfernbar, damit nichts verloren geht. Termine (`api/termine.js`, alle), Team und Zugänge (`api/team.js`, `api/zugaenge.js`, nur Admin) laufen über `crud()` aus `api/_lib/crud.js` und `api/_lib/eintraege.js`; Speichern veröffentlicht nur, was schon online war. Team-Porträts und News-Fotos kommen über `api/news-foto.js?zweck=team|neuigkeit`; nur Fotos mit dem vom Server gesetzten Dateinamen-Präfix (`team-`, `neuigkeit-`) werden veröffentlicht oder archiviert.
-- **Vercel**: `vercel.json` schreibt alle Pfade außer `/api/` auf `index.html` um (SPA-Fallback). Deployment über die Vercel-Git-Integration (Repo `jmueller-bit/homepage-v5`): jeder Push auf `main` geht in Produktion, andere Branches bekommen Vorschau-Links. Die Contentful-Variablen stehen in den Vercel-Projekteinstellungen.
+- **Vorrendern**: `npm run build` baut zusätzlich `src/prerender.jsx` (SSR, `prerender()` aus `react-dom/static` mit `StaticRouter`) und schreibt jede Seite aus `navigation.js` als `dist/<pfad>.html` samt `sitemap.xml`. `main.jsx` hydriert vorgerenderte Seiten, sonst `createRoot`. Was vom heutigen Datum oder vom Browser abhängt, erst nach dem ersten Render zeigen (`useImBrowser`), sonst passt das HTML nicht. Basis-Adresse für Canonical/og: `SITE_URL` in `PageMeta.jsx` und `scripts/prerender.mjs`.
+- **Vercel**: `vercel.json` mit `cleanUrls` (liefert `/eltern/anmeldung` aus `eltern/anmeldung.html`) und schreibt alle übrigen Pfade außer `/api/` auf die leere Hülle `spa.html` um (SPA-Fallback). Deployment über die Vercel-Git-Integration (Repo `jmueller-bit/homepage-v5`): jeder Push auf `main` geht in Produktion, andere Branches bekommen Vorschau-Links. Die Contentful-Variablen stehen in den Vercel-Projekteinstellungen.
 
 ## Weitere Doku
 

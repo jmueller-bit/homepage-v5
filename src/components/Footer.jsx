@@ -58,7 +58,7 @@ function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p>&copy; {new Date().getFullYear()} Astrid Lindgren Zentrum. Verein für Pädagogik und Kultur, ZVR {KONTAKT.zvr}</p>
+          <p suppressHydrationWarning>&copy; {new Date().getFullYear()} Astrid Lindgren Zentrum. Verein für Pädagogik und Kultur, ZVR {KONTAKT.zvr}</p>
           <div className="footer-links">
             {RECHTLICHES.map((r) => <Link key={r.path} to={r.path}>{r.label}</Link>)}
           </div>
