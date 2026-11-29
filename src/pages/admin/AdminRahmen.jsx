@@ -13,6 +13,12 @@ function AdminRahmen({ titel, zurueck, children }) {
     <main className="admin container">
       <title>{`${titel} – Verwaltung – Astrid Lindgren Zentrum`}</title>
       <meta name="robots" content="noindex, nofollow" />
+      {/* „Zum Home-Bildschirm“: startet direkt in der Verwaltung, ohne Browserleiste */}
+      <link rel="manifest" href="/admin.webmanifest" />
+      <link rel="apple-touch-icon" href="/images/app/icon-180.png" />
+      <meta name="apple-mobile-web-app-title" content="ALZ Verwaltung" />
+      <meta name="apple-mobile-web-app-capable" content="yes" />
+      <meta name="mobile-web-app-capable" content="yes" />
       {zurueck && sitzung && <Link to={zurueck} className="admin-zurueck">← Zurück</Link>}
       <h1>{titel}</h1>
 

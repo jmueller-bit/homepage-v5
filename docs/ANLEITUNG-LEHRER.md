@@ -2,42 +2,58 @@
 
 Für alle Lehrer:innen im Astrid Lindgren Zentrum · eine Seite zum Ausdrucken
 
-Alles wird in **Contentful** gepflegt: <https://app.contentful.com> → Space **alz-home**.
-Was Sie dort **veröffentlichen**, steht nach wenigen Sekunden auf der Website. Ein gespeicherter Entwurf bleibt unsichtbar.
+Alles läuft über die **Verwaltung**: <https://alz5.thesolution.at/admin>
+Was Sie dort speichern, steht nach wenigen Sekunden auf der Website.
 
 ---
 
-## Einen Beitrag für „Aktuelles“ schreiben
+## Einmalig: anmelden und aufs Handy legen
 
-1. Oben auf **Content** klicken, dann auf den blauen Knopf **Eintrag hinzufügen** → **Neuigkeit**.
-2. **Titel** eintragen, z. B. „Herbstwanderung an der Liesing“.
-3. **Inhalt**: den Text schreiben. Für ein Foto im Text: in der Leiste über dem Textfeld rechts **+ Einbetten** → **Medien** → Foto hochladen.
-4. Alles andere darf leer bleiben. Die Website nimmt dann automatisch das Datum von heute, die ersten zwei Sätze als Vorschau und das erste Foto als Titelbild.
-5. Rechts auf den grünen Knopf **Veröffentlichen**. Fertig.
+1. Die Schulleitung schaltet Ihre Schul-Adresse frei (…@astrid-lindgren-zentrum.at).
+2. Verwaltung öffnen → **Über Google anmelden** → Ihr Schulkonto wählen.
+3. Am Handy als App ablegen:
+   - **iPhone (Safari):** Teilen-Symbol → **Zum Home-Bildschirm**.
+   - **Android (Chrome):** Menü ⋮ → **Zum Startbildschirm hinzufügen** bzw. **App installieren**.
 
-## Fotos für die Galerie
+Danach startet „ALZ Verwaltung“ wie eine App. Nach 8 Stunden müssen Sie sich neu anmelden.
 
-1. **Content** → **Eintrag hinzufügen** → **Fotoalbum**.
-2. **Titel**: Name des Albums, z. B. „Herbstwanderung Oktober 2026“.
-3. **Fotos**: auf **Add media** → **Hochladen** und mehrere Fotos auf einmal hineinziehen.
-4. Bei jedem Foto in das Feld **Description** kurz schreiben, was zu sehen ist (z. B. „Kinder bauen ein Insektenhotel“). Das lesen blinde Menschen vor.
-5. **Veröffentlichen**.
+## Fotos von einem Ausflug oder Fest
+
+1. **Fotoalben** → bei „Neues Album“ einen Titel eingeben, z. B. „Herbstwanderung Oktober 2026“ → **Anlegen**.
+2. Häkchen setzen: **Die Eltern haben zugestimmt.** Ohne Häkchen geht es nicht.
+3. **Fotos hinzufügen** → Fotos aus der Galerie wählen, gern mehrere auf einmal. Das Handy verkleinert sie selbst.
+4. Warten, bis bei jedem Foto „fertig“ steht. Das Album ist jetzt unter **Galerie** auf der Website.
+5. Bei jedem Foto kurz eintragen, **was zu sehen ist**, und auf **Beschreibung speichern** tippen. Das lesen blinde Menschen vor.
+
+Weitere Fotos später: Album öffnen → **Fotos hinzufügen**.
+Ein Foto weg: **Entfernen**. Es ist dann nicht mehr zu sehen, wird aber nicht endgültig gelöscht.
 
 > Fotos mit erkennbaren Kindern nur hochladen, wenn die Eltern zugestimmt haben.
 
+## Einen Beitrag für „Aktuelles“ schreiben
+
+1. **Neuigkeiten** → **Neuen Beitrag schreiben**.
+2. **Titel**, **Datum** (ist auf heute gestellt) und **Text**. Jede neue Zeile wird ein eigener Absatz.
+3. Fotos dazu: Häkchen setzen → **Fotos hinzufügen**. Das erste Foto wird das Titelbild.
+4. **Veröffentlichen**. Die ersten zwei Sätze erscheinen als Vorschau.
+
+Ändern: Beitrag in der Liste antippen → ändern → **Änderungen veröffentlichen**.
+Wieder weg: Beitrag öffnen → **Von der Website nehmen**.
+
 ## Einen Termin für die Startseite eintragen
 
-1. **Content** → **Eintrag hinzufügen** → **Termin**.
-2. **Titel** (z. B. „Kleiner Tag der offenen Tür“), **Datum**, bei Bedarf **Uhrzeit** (z. B. „14:30–17:00“) und **Ort** (leer = im Zentrum, oder z. B. „Online“).
-3. **Veröffentlichen**. Die Startseite zeigt automatisch immer den nächsten Termin.
+1. **Termine** → **Titel** (z. B. „Kleiner Tag der offenen Tür“), **Datum**, bei Bedarf **Uhrzeit** und **Ort** (leer = im Zentrum).
+2. **Termin eintragen**. Die Startseite zeigt immer den nächsten Termin.
 
 ---
 
-## Etwas ändern oder wieder entfernen
+## Gut zu wissen
 
-- **Ändern:** Eintrag in der Liste unter **Content** anklicken, ändern, wieder **Veröffentlichen** klicken.
-- **Von der Website nehmen:** rechts **Status ändern** → **Veröffentlichung aufheben**. Der Eintrag bleibt als Entwurf erhalten.
+- **Nichts geht verloren:** „Entfernen“ nimmt Dinge nur von der Website. Die Schulleitung kann sie wiederherstellen.
+- **Fehlermeldung beim Hochladen?** Kurz warten, dann **Fehlgeschlagene noch einmal versuchen**. Bei schlechtem Netz lieber im WLAN hochladen.
+- **„nur in Contentful bearbeitbar“:** Dieser Beitrag hat Formatierungen. Bitte bei der Schulleitung melden.
+- **Team und Freigaben** pflegt die Schulleitung.
 
 ## Hilfe
 
-Unter jedem Feld steht ein kurzer grauer Hinweis, was hinein gehört. Bei Fragen: Jürgen Müller.
+Bei Fragen: Jürgen Müller.
