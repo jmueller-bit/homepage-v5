@@ -31,5 +31,8 @@ export async function ladeRedakteure() {
 }
 
 export async function aktuelleRolle(email) {
-  return rolleFuer(email, { adminEmails: process.env.ADMIN_EMAILS || '', eintraege: await ladeRedakteure() })
+  const adminEmails = process.env.ADMIN_EMAILS || ''
+  // Admins brauchen Contentful nicht: so bleibt der Zugang auch bei einem Contentful-Ausfall offen
+  if (rolleFuer(email, { adminEmails }) === 'admin') return 'admin'
+  return rolleFuer(email, { eintraege: await ladeRedakteure() })
 }
