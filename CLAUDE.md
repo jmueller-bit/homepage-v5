@@ -30,6 +30,7 @@ node api/_lib/cma.test.mjs          # Admin: bei Contentful-Limit (429) warten u
 node api/_lib/neuigkeiten.test.mjs  # Admin: Rich Text <-> Absätze, Beitrag prüfen
 node api/_lib/stufe4.test.mjs       # Admin: Termine, Team, Zugänge prüfen
 node api/_lib/stellen.test.mjs      # Admin: Stellen, PDF-Prüfung
+node api/_lib/anfrage.test.mjs      # Kennenlern-Formular: Prüfung, Spam-Schutz, Rate-Limit
 node scripts/prerender-lib.test.mjs # Vorrendern: Kopf-Tags verschieben, Sitemap
 node scripts/prerender-dist.test.mjs # nach npm run build: jede Seite als HTML mit Titel, Text, Canonical
 ```
@@ -38,7 +39,7 @@ node scripts/prerender-dist.test.mjs # nach npm run build: jede Seite als HTML m
 
 Contentful braucht `VITE_CONTENTFUL_SPACE_ID` und `VITE_CONTENTFUL_ACCESS_TOKEN` (optional `VITE_CONTENTFUL_ENVIRONMENT`, Default `master`) in einer lokalen `.env`. Ohne sie läuft die App weiter; nur die CMS-Abfragen schlagen fehl und die Seiten zeigen ihren Fehlerzustand (Stellen zeigt dann die statische Anzeige aus `src/data/inhalte.js`).
 
-Verwaltung (`/admin`) braucht zusätzlich, nur am Server (ohne `VITE_`, nie ins Bundle): `CONTENTFUL_MANAGEMENT_TOKEN` (Personal Access Token; muss in Contentful unter „CMA-Token“ per „Zugriff autorisieren“ für den Space freigegeben sein), `SESSION_SECRET` (≥ 32 Zeichen, z. B. `openssl rand -base64 48`), `ADMIN_EMAILS` (kommagetrennt). Öffentlich: `VITE_GOOGLE_CLIENT_ID` (OAuth-Client „Webanwendung“, erlaubte JavaScript-Quellen: Produktionsdomain und `http://localhost:5173`).
+Verwaltung (`/admin`) braucht zusätzlich, nur am Server (ohne `VITE_`, nie ins Bundle): `CONTENTFUL_MANAGEMENT_TOKEN` (Personal Access Token; muss in Contentful unter „CMA-Token“ per „Zugriff autorisieren“ für den Space freigegeben sein), `SESSION_SECRET` (≥ 32 Zeichen, z. B. `openssl rand -base64 48`), `ADMIN_EMAILS` (kommagetrennt). Kennenlern-Formular (`api/anfrage.js`, Versand über die Resend-REST-API): `RESEND_API_KEY`, `KONTAKT_EMPFAENGER` (z. B. office@…), `KONTAKT_ABSENDER` (Adresse auf einer bei Resend bestätigten Domain, z. B. `ALZ Website <website@astrid-lindgren-zentrum.at>`). Öffentlich: `VITE_GOOGLE_CLIENT_ID` (OAuth-Client „Webanwendung“, erlaubte JavaScript-Quellen: Produktionsdomain und `http://localhost:5173`).
 
 ## Architektur
 

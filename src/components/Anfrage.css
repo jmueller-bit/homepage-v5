@@ -1,0 +1,34 @@
+.anfrage,
+.anfrage-danke {
+  display: grid;
+  gap: 8px;
+  max-width: 36em;
+  margin: 48px 0;
+  padding: 24px;
+  background: var(--bereich-tint, var(--paper-deep));
+  border-radius: var(--radius);
+}
+
+.anfrage h2,
+.anfrage-danke h2 { margin-top: 0; }
+
+.anfrage label { margin-top: 8px; font-weight: 700; }
+
+.anfrage input,
+.anfrage textarea {
+  min-height: var(--tap);
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 1rem;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+}
+
+.anfrage textarea { resize: vertical; }
+.anfrage .btn { justify-self: start; margin-top: 8px; }
+.anfrage-hinweis { font-size: 0.9rem; color: var(--ink-muted); margin-top: 8px; }
+.anfrage-fehler { color: var(--accent); font-weight: 700; }
+
+/* Honigtopf: aus dem Sichtbereich geschoben, nicht display:none (manche Programme überspringen das) */
+.anfrage-falle { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

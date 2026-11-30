@@ -57,12 +57,13 @@ function Datenschutz() {
 
                 <div className="legal-section">
                   <h3>Kommunikation</h3>
-                  <p>Wenn Sie mit uns Kontakt aufnehmen (Telefon oder E-Mail), verarbeiten wir folgende Daten:</p>
+                  <p>Wenn Sie mit uns Kontakt aufnehmen (Telefon, E-Mail oder das Formular „Kennenlerngespräch anfragen“ auf der Kontaktseite), verarbeiten wir folgende Daten:</p>
                   <ul>
-                    <li>Name, E-Mail-Adresse, Telefonnummer</li>
+                    <li>Name, E-Mail-Adresse, Telefonnummer (freiwillig)</li>
+                    <li>Alter oder Schulstufe Ihres Kindes (freiwillig)</li>
                     <li>Inhalt Ihrer Anfrage</li>
                   </ul>
-                  <p>Auf dieser Website gibt es kein Kontaktformular.</p>
+                  <p>Die Angaben aus dem Formular werden nicht auf der Website gespeichert, sondern als E-Mail an unser Office geschickt. Für den Versand nutzen wir den E-Mail-Dienst Resend (Resend, Inc., USA). Resend verarbeitet die Angaben nur, um die E-Mail zuzustellen. Zum Schutz vor Missbrauch wird Ihre IP-Adresse kurzzeitig im Arbeitsspeicher des Servers gezählt und nicht dauerhaft gespeichert.</p>
                   <p><strong>Zweck:</strong> Abwicklung der Kommunikation mit Kunden und Interessenten</p>
                   <p><strong>Speicherdauer:</strong> Dauer des Geschäftsfalls und der gesetzlichen Vorschriften</p>
                   <p><strong>Rechtsgrundlagen:</strong> Art. 6 Abs. 1 lit. a, b und f DSGVO</p>

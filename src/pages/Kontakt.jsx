@@ -1,11 +1,12 @@
 import PageLayout from '../components/PageLayout';
 import { KONTAKT } from '../data/kontakt';
+import Anfrage from '../components/Anfrage';
 
 function Kontakt() {
   return (
     <PageLayout
       title="Kontakt"
-      lead="Wenn Sie unsere Schule kennenlernen möchten, rufen Sie uns einfach an. Wir vereinbaren gerne einen individuellen Termin."
+      lead="Wenn Sie unsere Schule kennenlernen möchten, rufen Sie uns einfach an oder schicken Sie uns eine Anfrage. Wir vereinbaren gerne einen individuellen Termin."
       description={`Astrid Lindgren Zentrum, ${KONTAKT.adresse.join(', ')}. Telefon ${KONTAKT.telefon}, ${KONTAKT.email}.`}
       aside={false}
     >
@@ -26,6 +27,8 @@ function Kontakt() {
         <dt>ZVR</dt>
         <dd>{KONTAKT.zvr}</dd>
       </dl>
+
+      <Anfrage />
 
       <h2>So kommen Sie zu uns</h2>
       <p>
