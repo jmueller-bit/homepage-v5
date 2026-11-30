@@ -9,7 +9,7 @@ const verlangeId = (id) => {
 // Baut GET/POST/PUT/DELETE für eine einfache Eintragsart
 export function crud({ liste, pruefe, anlegen, aendern, entfernen, rollen }) {
   return {
-    GET: geschuetzt(async () => ok(await liste()), rollen),
+    GET: geschuetzt(async (request) => ok(await liste(request)), rollen),
     POST: geschuetzt(async (request) => ok(await anlegen(pruefe(await leseJson(request))), 201), rollen),
     ...(aendern && {
       PUT: geschuetzt(async (request) => {

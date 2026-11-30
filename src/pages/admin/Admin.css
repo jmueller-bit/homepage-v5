@@ -291,3 +291,10 @@
   cursor: pointer;
 }
 .admin-textfeld .admin-hinweis { margin: 0; font-size: 0.85rem; }
+
+.admin-filter {
+  width: 100%;
+  max-width: 28em;
+  margin-bottom: 16px;
+}
+.admin-protokoll li { padding: 10px 4px; }

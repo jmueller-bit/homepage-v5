@@ -109,7 +109,7 @@ function Datenschutz() {
 
                 <div className="legal-section">
                   <h3>Verwaltungsbereich für Mitarbeiter:innen</h3>
-                  <p>Unter <code>/admin</code> pflegen freigegebene Mitarbeiter:innen die Inhalte der Website. Die Anmeldung erfolgt mit dem Google-Konto der Schule („Mit Google anmelden“, Google Ireland Limited). Dabei erhalten wir Name und E-Mail-Adresse, um zu prüfen, ob die Person freigegeben ist. Nach der Anmeldung wird ein technisch notwendiges Cookie gesetzt, das nach 8 Stunden abläuft. Der Bereich ist für Besucher:innen der Website nicht vorgesehen.</p>
+                  <p>Unter <code>/admin</code> pflegen freigegebene Mitarbeiter:innen die Inhalte der Website. Die Anmeldung erfolgt mit dem Google-Konto der Schule („Mit Google anmelden“, Google Ireland Limited). Dabei erhalten wir Name und E-Mail-Adresse, um zu prüfen, ob die Person freigegeben ist. Nach der Anmeldung wird ein technisch notwendiges Cookie gesetzt, das nach 8 Stunden abläuft. Jede Änderung (z. B. Beitrag veröffentlicht, Foto entfernt) wird mit E-Mail-Adresse und Zeitpunkt protokolliert, damit Rückfragen geklärt werden können; gespeichert werden höchstens die letzten 500 Einträge, nur für Admins einsehbar. Der Bereich ist für Besucher:innen der Website nicht vorgesehen.</p>
                   <ul>
                     <li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b und f DSGVO</li>
                   </ul>

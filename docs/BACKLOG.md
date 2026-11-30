@@ -12,7 +12,7 @@ Stand: 29. November 2026. Reihenfolge = Priorität. Jeder Punkt endet in einem e
 | 6 | ~~Fotos im Album ordnen, Titelbild wählen~~ ✔ erledigt 30.11.2026 (auch Alben-Reihenfolge) | Lehrer:innen | klein |
 | 7 | ~~Beiträge als Entwurf speichern~~ ✔ erledigt 30.11.2026 | Lehrer:innen | klein |
 | 8 | ~~Fett und Links im Beitrags-Editor~~ ✔ erledigt 30.11.2026 (auch Team, Stellen) | Lehrer:innen | mittel |
-| 9 | Protokoll: wer hat was veröffentlicht oder entfernt | Schulleitung | klein |
+| 9 | ~~Protokoll: wer hat was veröffentlicht oder entfernt~~ ✔ erledigt 30.11.2026 | Schulleitung | klein |
 
 Offene Aufgaben außerhalb des Codes: Datenschutzerklärung rechtlich gegenlesen lassen; alte Contentful-Tokens widerrufen; Projekterstellung für die Einheit „Eltern“ in der Google-Admin-Konsole wieder abschalten; gehackte WordPress-Seite nach dem Domain-Umzug abschalten.
 

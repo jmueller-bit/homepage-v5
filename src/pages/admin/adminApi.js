@@ -33,6 +33,8 @@ export const ladeBeitrag = (id) => anfrage(`/api/neuigkeiten?id=${encodeURICompo
 export const speichereBeitrag = (beitrag) => anfrage('/api/neuigkeiten', { method: beitrag.id ? 'PUT' : 'POST', body: beitrag })
 export const entferneBeitrag = (id) => anfrage('/api/neuigkeiten', { method: 'DELETE', body: { id } })
 
+export const ladeProtokoll = () => anfrage('/api/zugaenge?ansicht=protokoll')
+
 // Einfache Eintragsarten: termine, team, zugaenge
 export const ladeListe = (art) => anfrage(`/api/${art}`)
 export const speichere = (art, daten) => anfrage(`/api/${art}`, { method: daten.id ? 'PUT' : 'POST', body: daten })
