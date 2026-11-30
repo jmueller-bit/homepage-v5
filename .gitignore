@@ -29,3 +29,5 @@ checkliste-website-neuaufbau.pdf
 docs/analyse/ANALYSE.md
 docs/analyse/inhalte/impressum.md
 docs/analyse/inhalte/sitemap.md
+.vercel
+.env*
