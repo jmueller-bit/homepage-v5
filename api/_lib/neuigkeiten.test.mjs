@@ -28,7 +28,12 @@ const { lokal } = await import('./cma.js')
 assert.deepEqual(lokal('neu', { de: 'alt-de', 'en-US': 'alt' }), { de: 'alt-de', 'en-US': 'neu' })
 
 const gut = { titel: ' Herbstfest ', datum: '2026-10-03', text: 'Text', fotos: ['a', 'a', 'b'] }
-assert.deepEqual(pruefeBeitrag(gut), { titel: 'Herbstfest', datum: '2026-10-03', text: 'Text', fotos: ['a', 'b'] })
+assert.deepEqual(pruefeBeitrag(gut), { titel: 'Herbstfest', datum: '2026-10-03', text: 'Text', fotos: ['a', 'b'], veroeffentlichen: true })
+assert.equal(pruefeBeitrag({ ...gut, veroeffentlichen: false }).veroeffentlichen, false, 'Entwurf')
+const { statusVon } = await import('./neuigkeiten.js')
+assert.equal(statusVon({ version: 3 }), 'entwurf')
+assert.equal(statusVon({ version: 5, publishedVersion: 4 }), 'online')
+assert.equal(statusVon({ version: 7, publishedVersion: 4 }), 'geaendert')
 assert.throws(() => pruefeBeitrag({ ...gut, datum: '3.10.2026' }), Eingabefehler)
 assert.throws(() => pruefeBeitrag({ ...gut, datum: '2026-13-45' }), Eingabefehler)
 assert.throws(() => pruefeBeitrag({ ...gut, text: '  ' }), Eingabefehler)

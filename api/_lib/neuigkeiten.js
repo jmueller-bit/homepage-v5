@@ -27,7 +27,8 @@ export function vonRichText(doc) {
 }
 
 const DATUM = /^\d{4}-\d{2}-\d{2}$/
-export function pruefeBeitrag({ titel, datum, text, fotos }) {
+export function pruefeBeitrag(daten) {
+  const { titel, datum, text, fotos } = daten
   if (typeof datum !== 'string' || !DATUM.test(datum) || Number.isNaN(Date.parse(datum))) throw new Eingabefehler('Bitte ein gültiges Datum wählen.')
   if (!Array.isArray(fotos) || fotos.length > 30 || !fotos.every(istId)) throw new Eingabefehler('Ungültige Fotos.')
   return {
@@ -35,7 +36,14 @@ export function pruefeBeitrag({ titel, datum, text, fotos }) {
     datum,
     text: pruefeText(text, { min: 1, max: 20000, name: 'einen Text' }),
     fotos: [...new Set(fotos)],
+    veroeffentlichen: daten.veroeffentlichen !== false, // false = als Entwurf speichern
   }
+}
+
+// entwurf = nie veröffentlicht · online = Website zeigt den aktuellen Stand · geaendert = online, aber neuere Fassung gespeichert
+export function statusVon(sys) {
+  if (!sys.publishedVersion) return 'entwurf'
+  return sys.version > sys.publishedVersion + 1 ? 'geaendert' : 'online'
 }
 
 export function zuBeitrag(eintrag, assets = new Map()) {
@@ -45,6 +53,7 @@ export function zuBeitrag(eintrag, assets = new Map()) {
     titel: feld(eintrag.fields, 'titel') || '(ohne Titel)',
     datum: feld(eintrag.fields, 'datum')?.slice(0, 10) || eintrag.sys.createdAt.slice(0, 10),
     veroeffentlicht: !!eintrag.sys.publishedVersion,
+    status: statusVon(eintrag.sys),
     einfach,
     text,
     fotos: fotoIds.map((id) => {
@@ -104,7 +113,17 @@ const felder = (beitrag, bisher = {}) => ({
   inhalt: lokal(zuRichText(beitrag.text, beitrag.fotos), bisher.inhalt),
 })
 
-// Neuer Beitrag geht sofort online (so beschlossen); Vorschau und Titelbild ergänzt die Website selbst.
+// Fotos der Fassung, die gerade auf der Website steht (kann von der gespeicherten abweichen)
+async function fotosOnline(id) {
+  try {
+    const daten = await cma(`/public/entries?sys.id=${id}`)
+    return vonRichText(feld(daten.items[0]?.fields, 'inhalt')).fotoIds
+  } catch {
+    return []
+  }
+}
+
+// Neuer Beitrag: veröffentlichen oder als Entwurf speichern. Vorschau und Titelbild ergänzt die Website selbst.
 // Reihenfolge: Eintrag speichern, dann Fotos und Eintrag veröffentlichen – so bleibt bei einem Fehler kein Foto verwaist öffentlich
 export async function legeBeitragAn(beitrag) {
   await pruefeFotos(beitrag.fotos)
@@ -113,31 +132,35 @@ export async function legeBeitragAn(beitrag) {
     kopf: { 'x-contentful-content-type': 'newsArtikel' },
     body: { fields: felder(beitrag) },
   })
-  await veroeffentlicheFotos(beitrag.fotos)
-  await cma(`/entries/${eintrag.sys.id}/published`, { method: 'PUT', version: eintrag.sys.version })
+  if (beitrag.veroeffentlichen) {
+    await veroeffentlicheFotos(beitrag.fotos)
+    await cma(`/entries/${eintrag.sys.id}/published`, { method: 'PUT', version: eintrag.sys.version })
+  }
   return { id: eintrag.sys.id }
 }
 
+// Als Entwurf speichern: die Website zeigt weiter die bisherige Fassung (oder nichts, wenn nie veröffentlicht).
+// Veröffentlichen: neue Fassung online; Fotos, die weder in der neuen noch sonst irgendwo vorkommen, werden archiviert.
 export async function aendereBeitrag(id, beitrag) {
   const eintrag = await holeEintrag(id)
   const alt = vonRichText(feld(eintrag.fields, 'inhalt'))
   if (!alt.einfach) throw new Eingabefehler('Dieser Beitrag hat Formatierungen und kann nur in Contentful bearbeitet werden.')
   await pruefeFotos(beitrag.fotos, alt.fotoIds)
   const neu = await cma(`/entries/${id}`, { method: 'PUT', version: eintrag.sys.version, body: { fields: felder(beitrag, eintrag.fields) } })
-  // Ein in Contentful bewusst offline genommener Beitrag bleibt offline
-  if (eintrag.sys.publishedVersion) {
-    await veroeffentlicheFotos(beitrag.fotos)
-    await cma(`/entries/${id}/published`, { method: 'PUT', version: neu.sys.version })
-  }
-  await raeumeFotosAuf(alt.fotoIds.filter((f) => !beitrag.fotos.includes(f)), id)
+  if (!beitrag.veroeffentlichen) return { id }
+  const vorher = [...new Set([...alt.fotoIds, ...(await fotosOnline(id))])]
+  await veroeffentlicheFotos(beitrag.fotos)
+  await cma(`/entries/${id}/published`, { method: 'PUT', version: neu.sys.version })
+  await raeumeFotosAuf(vorher.filter((f) => !beitrag.fotos.includes(f)), id)
   return { id }
 }
 
 // Von der Seite nehmen: unveröffentlichen und archivieren; Fotos nur, wenn sie sonst nirgends vorkommen
 export async function entferneBeitrag(id) {
   const eintrag = await holeEintrag(id)
+  const fotos = [...new Set([...vonRichText(feld(eintrag.fields, 'inhalt')).fotoIds, ...(await fotosOnline(id))])]
   let version = eintrag.sys.version
   if (eintrag.sys.publishedVersion) version = (await cma(`/entries/${id}/published`, { method: 'DELETE' })).sys.version
   await cma(`/entries/${id}/archived`, { method: 'PUT', version })
-  await raeumeFotosAuf(vonRichText(feld(eintrag.fields, 'inhalt')).fotoIds, id)
+  await raeumeFotosAuf(fotos, id)
 }

@@ -25,7 +25,7 @@ function Liste() {
             <li key={b.id}>
               <Link to={`/admin/neuigkeiten/${b.id}`}>
                 <strong>{b.titel}</strong>
-                <span>{datum(b.datum)}{b.veroeffentlicht ? '' : ' · nicht auf der Website'}{b.einfach ? '' : ' · nur in Contentful bearbeitbar'}</span>
+                <span>{datum(b.datum)}{{ entwurf: ' · Entwurf', online: '', geaendert: ' · Änderungen noch nicht veröffentlicht' }[b.status]}{b.einfach ? '' : ' · nur in Contentful bearbeitbar'}</span>
               </Link>
             </li>
           ))}

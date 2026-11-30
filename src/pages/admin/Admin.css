@@ -265,3 +265,14 @@
 }
 .admin-ordnen button:disabled { opacity: 0.35; cursor: default; }
 .admin-alben li { display: grid; gap: 8px; }
+
+.admin-beitrag-status {
+  justify-self: start;
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  background: var(--gruen-tint);
+}
+.admin-beitrag-status.ist-entwurf { background: var(--paper-deep); }
+.admin-beitrag-status.ist-geaendert { background: var(--ocker-tint); }

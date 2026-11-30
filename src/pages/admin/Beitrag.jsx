@@ -6,7 +6,13 @@ import { ladeBeitrag, speichereBeitrag, entferneBeitrag, fotoFuerBeitrag } from 
 
 // Heutiges Datum in Wien als JJJJ-MM-TT
 const heute = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Vienna' }).format(new Date());
-const LEER = { titel: '', datum: heute(), text: '', fotos: [], einfach: true, veroeffentlicht: false };
+const LEER = { titel: '', datum: heute(), text: '', fotos: [], einfach: true, veroeffentlicht: false, status: 'entwurf' };
+
+const STATUS = {
+  entwurf: 'Entwurf – noch nicht auf der Website.',
+  online: 'Auf der Website.',
+  geaendert: 'Auf der Website steht noch die vorige Fassung. Ihre gespeicherten Änderungen sind noch nicht veröffentlicht.',
+};
 
 function Editor() {
   const { id } = useParams();
@@ -26,12 +32,14 @@ function Editor() {
   const fotoDazu = (foto) => setBeitrag((b) => ({ ...b, fotos: [...b.fotos, foto] }));
   const fotoWeg = (fotoId) => setBeitrag((b) => ({ ...b, fotos: b.fotos.filter((f) => f.id !== fotoId) }));
 
+  // Absenden über Enter = veröffentlichen; der Entwurf-Knopf setzt veroeffentlichen: false
   const speichern = async (e) => {
     e.preventDefault();
+    const veroeffentlichen = e.nativeEvent.submitter?.value !== 'entwurf';
     setFehler('');
-    setArbeitet('speichert');
+    setArbeitet(veroeffentlichen ? 'speichert' : 'entwurf');
     try {
-      await speichereBeitrag({ id: neu ? undefined : id, titel: beitrag.titel, datum: beitrag.datum, text: beitrag.text, fotos: beitrag.fotos.map((f) => f.id) });
+      await speichereBeitrag({ id: neu ? undefined : id, titel: beitrag.titel, datum: beitrag.datum, text: beitrag.text, fotos: beitrag.fotos.map((f) => f.id), veroeffentlichen });
       navigate('/admin/neuigkeiten');
     } catch (err) {
       setFehler(err.message);
@@ -55,6 +63,7 @@ function Editor() {
     return (
       <>
         <h2>{beitrag.titel}</h2>
+        <p className={`admin-beitrag-status ist-${beitrag.status}`}>{STATUS[beitrag.status]}</p>
         <p className="admin-hinweis">Dieser Beitrag enthält Formatierungen (z. B. Fett, Listen oder Links), die hier verloren gingen. Bitte in Contentful bearbeiten.</p>
         {fehler && <p className="admin-fehler" role="alert">{fehler}</p>}
         <button type="button" className="admin-entfernen" onClick={entfernen} disabled={!!arbeitet}>Von der Website nehmen</button>
@@ -64,6 +73,7 @@ function Editor() {
 
   return (
     <form className="admin-editor" onSubmit={speichern}>
+      <p className={`admin-beitrag-status ist-${beitrag.status}`}>{STATUS[beitrag.status]}</p>
       <label htmlFor="b-titel">Titel</label>
       <input id="b-titel" value={beitrag.titel} onChange={setze('titel')} minLength={2} maxLength={150} required
         placeholder="z. B. Herbstwanderung an der Liesing" />
@@ -76,7 +86,7 @@ function Editor() {
         placeholder="Jede neue Zeile wird ein eigener Absatz. Die ersten zwei Sätze erscheinen als Vorschau." />
 
       <h2 className="admin-unterkopf">Fotos</h2>
-      <p className="admin-hinweis">Das erste Foto wird das Titelbild. Fotos erscheinen erst mit dem Speichern auf der Website.</p>
+      <p className="admin-hinweis">Das erste Foto wird das Titelbild. Fotos erscheinen erst mit dem Veröffentlichen auf der Website.</p>
       <FotoUpload senden={fotoFuerBeitrag} beiFoto={fotoDazu} />
       {beitrag.fotos.length > 0 && (
         <ul className="admin-fotos">
@@ -91,10 +101,13 @@ function Editor() {
 
       {fehler && <p className="admin-fehler" role="alert">{fehler}</p>}
       <div className="admin-aktionen">
-        <button type="submit" className="btn btn-primary" disabled={!!arbeitet}>
-          {arbeitet === 'speichert' ? 'Wird gespeichert …' : neu ? 'Veröffentlichen' : 'Änderungen veröffentlichen'}
+        <button type="submit" value="veroeffentlichen" className="btn btn-primary" disabled={!!arbeitet}>
+          {arbeitet === 'speichert' ? 'Wird veröffentlicht …' : beitrag.status === 'entwurf' ? 'Veröffentlichen' : 'Änderungen veröffentlichen'}
         </button>
-        {!neu && <button type="button" className="admin-entfernen" onClick={entfernen} disabled={!!arbeitet}>Von der Website nehmen</button>}
+        <button type="submit" value="entwurf" className="btn btn-secondary" disabled={!!arbeitet}>
+          {arbeitet === 'entwurf' ? 'Wird gespeichert …' : 'Als Entwurf speichern'}
+        </button>
+        {!neu && <button type="button" className="admin-entfernen" onClick={entfernen} disabled={!!arbeitet}>{beitrag.status === 'entwurf' ? 'Entwurf entfernen' : 'Von der Website nehmen'}</button>}
       </div>
     </form>
   );
