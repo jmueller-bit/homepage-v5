@@ -11,6 +11,22 @@ const link = (id) => ({ sys: { type: 'Link', linkType: 'Asset', id } })
 export const mitFoto = (links = [], id) => (links.some((l) => l.sys.id === id) ? links : [...links, link(id)])
 export const ohneFoto = (links = [], id) => links.filter((l) => l.sys.id !== id)
 
+// Neue Reihenfolge: nur Fotos dieses Albums, jedes höchstens einmal. Nicht genannte (z. B. ohne Vorschau) bleiben hinten erhalten.
+export function ordneLinks(links = [], ids) {
+  if (!Array.isArray(ids) || !ids.length || ids.length > 500 || !ids.every(istId)) throw new Eingabefehler('Ungültige Reihenfolge.')
+  if (new Set(ids).size !== ids.length) throw new Eingabefehler('Ein Foto steht doppelt in der Reihenfolge.')
+  const vorhanden = new Map(links.map((l) => [l.sys.id, l]))
+  if (!ids.every((id) => vorhanden.has(id))) throw new Eingabefehler('Ein Foto gehört nicht zu diesem Album. Bitte die Seite neu laden.')
+  return [...ids.map((id) => vorhanden.get(id)), ...links.filter((l) => !ids.includes(l.sys.id))]
+}
+
+export function pruefeAlbenReihenfolge(ids) {
+  if (!Array.isArray(ids) || !ids.length || ids.length > 200 || !ids.every(istId) || new Set(ids).size !== ids.length) {
+    throw new Eingabefehler('Ungültige Reihenfolge.')
+  }
+  return ids
+}
+
 const bildUrl = (asset) => {
   const url = feld(asset?.fields, 'file')?.url
   return url ? `https:${url}` : null
@@ -43,7 +59,7 @@ async function ladeAssets(ids) {
 }
 
 export async function listeAlben() {
-  const daten = await cma('/entries?content_type=galleryImage&order=-sys.createdAt&limit=200&sys.archivedAt[exists]=false')
+  const daten = await cma('/entries?content_type=galleryImage&order=fields.reihenfolge,-sys.createdAt&limit=200&sys.archivedAt[exists]=false')
   const ids = [...new Set(daten.items.flatMap((e) => (feld(e.fields, 'bild') || []).map((l) => l.sys.id)))]
   const assets = await ladeAssets(ids)
   return daten.items.map((e) => zuAlbum(e, assets))
@@ -132,4 +148,23 @@ export async function beschreibeFoto(albumId, assetId, beschreibung) {
     body: { fields: { ...asset.fields, description: lokal(beschreibung) } },
   })
   if (asset.sys.publishedVersion) await cma(`/assets/${assetId}/published`, { method: 'PUT', version: neu.sys.version })
+}
+
+export async function ordneFotos(albumId, ids) {
+  await aendereFotos(albumId, (links) => ordneLinks(links, ids))
+}
+
+// Alben-Reihenfolge in der Galerie: Feld „reihenfolge“ = Position; Online-Alben werden neu veröffentlicht
+export async function ordneAlben(ids) {
+  for (const [i, id] of ids.entries()) {
+    const eintrag = await cma(`/entries/${id}`)
+    if (eintrag.sys.contentType.sys.id !== 'galleryImage' || eintrag.sys.archivedVersion) throw new Eingabefehler('Album nicht gefunden.')
+    if (feld(eintrag.fields, 'reihenfolge') === i + 1) continue
+    const neu = await cma(`/entries/${id}`, {
+      method: 'PUT',
+      version: eintrag.sys.version,
+      body: { fields: { ...eintrag.fields, reihenfolge: lokal(i + 1, eintrag.fields.reihenfolge) } },
+    })
+    if (eintrag.sys.publishedVersion) await cma(`/entries/${id}/published`, { method: 'PUT', version: neu.sys.version })
+  }
 }

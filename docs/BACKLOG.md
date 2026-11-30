@@ -9,7 +9,7 @@ Stand: 29. November 2026. Reihenfolge = Priorität. Jeder Punkt endet in einem e
 | 3 | ~~Termine: Kalender-Datei (.ics) und Terminliste~~ ✔ erledigt 30.11.2026 | Eltern | klein |
 | 4 | ~~Stellenanzeigen in der Verwaltung~~ ✔ erledigt 30.11.2026 | Schulleitung | klein |
 | 5 | ~~Anfrage für ein Kennenlerngespräch~~ ✔ gebaut 30.11.2026 (live nach Resend-Domain und Variablen) | Eltern | mittel |
-| 6 | Fotos im Album ordnen, Titelbild wählen | Lehrer:innen | klein |
+| 6 | ~~Fotos im Album ordnen, Titelbild wählen~~ ✔ erledigt 30.11.2026 (auch Alben-Reihenfolge) | Lehrer:innen | klein |
 | 7 | Beiträge als Entwurf speichern | Lehrer:innen | klein |
 | 8 | Fett und Links im Beitrags-Editor | Lehrer:innen | mittel |
 | 9 | Protokoll: wer hat was veröffentlicht oder entfernt | Schulleitung | klein |

@@ -24,6 +24,8 @@ export const ladeAlben = () => anfrage('/api/alben')
 export const ladeAlbum = (id) => anfrage(`/api/alben?id=${encodeURIComponent(id)}`)
 export const neuesAlbum = (titel) => anfrage('/api/alben', { method: 'POST', body: { titel } })
 export const beschreibeFoto = (album, foto, beschreibung) => anfrage('/api/foto', { method: 'PUT', body: { album, foto, beschreibung } })
+export const ordneFotos = (album, reihenfolge) => anfrage('/api/foto', { method: 'PUT', body: { album, reihenfolge } })
+export const ordneAlben = (reihenfolge) => anfrage('/api/alben', { method: 'PUT', body: { reihenfolge } })
 export const entferneFoto = (album, foto) => anfrage('/api/foto', { method: 'DELETE', body: { album, foto } })
 
 export const ladeBeitraege = () => anfrage('/api/neuigkeiten')

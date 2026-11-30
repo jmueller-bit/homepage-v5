@@ -2,9 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import AdminRahmen from './AdminRahmen';
 import FotoUpload from './FotoUpload';
-import { ladeAlbum, beschreibeFoto, entferneFoto, fotoInsAlbum } from './adminApi';
+import { ladeAlbum, beschreibeFoto, entferneFoto, fotoInsAlbum, ordneFotos } from './adminApi';
 
-function Foto({ albumId, foto, beiEntfernt, beiFehler }) {
+function Foto({ albumId, foto, nr, anzahl, beiVerschieben, beiEntfernt, beiFehler }) {
   const [text, setText] = useState(foto.beschreibung);
   const [gespeichert, setGespeichert] = useState(foto.beschreibung);
   const [status, setStatus] = useState('');
@@ -44,7 +44,15 @@ function Foto({ albumId, foto, beiEntfernt, beiFehler }) {
 
   return (
     <li className="admin-foto">
-      <img src={`${foto.url}?w=500&fm=webp`} alt={gespeichert} loading="lazy" />
+      <div className="admin-foto-bild">
+        <img src={`${foto.url}?w=500&fm=webp`} alt={gespeichert} loading="lazy" />
+        {nr === 0 && <span className="admin-titelbild">Titelbild</span>}
+      </div>
+      <div className="admin-ordnen" role="group" aria-label={`Foto ${nr + 1} von ${anzahl} verschieben`}>
+        <button type="button" onClick={() => beiVerschieben(foto.id, nr - 1)} disabled={nr === 0} aria-label="Eine Stelle nach vorne">←</button>
+        <button type="button" onClick={() => beiVerschieben(foto.id, nr + 1)} disabled={nr === anzahl - 1} aria-label="Eine Stelle nach hinten">→</button>
+        {nr > 0 && <button type="button" onClick={() => beiVerschieben(foto.id, 0)}>Als Titelbild</button>}
+      </div>
       <form className="admin-beschreibung" onSubmit={speichern}>
         <label htmlFor={`beschreibung-${foto.id}`}>Was ist zu sehen?</label>
         <input id={`beschreibung-${foto.id}`} value={text} onChange={(e) => { setText(e.target.value); setStatus(''); }}
@@ -70,6 +78,26 @@ function AlbumInhalt() {
 
   const neuesFoto = useCallback((foto) => setAlbum((a) => ({ ...a, veroeffentlicht: true, fotos: [...a.fotos, foto] })), []);
   const entfernt = (fotoId) => setAlbum((a) => ({ ...a, fotos: a.fotos.filter((f) => f.id !== fotoId) }));
+  const [ordnet, setOrdnet] = useState(false);
+
+  // Sofort umstellen, dann speichern; bei einem Fehler zurück zur alten Reihenfolge
+  const verschieben = async (fotoId, ziel) => {
+    if (ordnet) return;
+    const vorher = album.fotos;
+    const ohne = vorher.filter((f) => f.id !== fotoId);
+    const neu = [...ohne.slice(0, ziel), vorher.find((f) => f.id === fotoId), ...ohne.slice(ziel)];
+    setAlbum((a) => ({ ...a, fotos: neu }));
+    setOrdnet(true);
+    setFehler('');
+    try {
+      await ordneFotos(album.id, neu.map((f) => f.id));
+    } catch (e) {
+      setAlbum((a) => ({ ...a, fotos: vorher }));
+      setFehler(e.message);
+    } finally {
+      setOrdnet(false);
+    }
+  };
 
   if (!album) return fehler ? <p className="admin-fehler" role="alert">{fehler}</p> : <p>Album wird geladen …</p>;
 
@@ -82,11 +110,13 @@ function AlbumInhalt() {
       {fehler && <p className="admin-fehler" role="alert">{fehler}</p>}
 
       <FotoUpload senden={fotoInsAlbum(album.id)} beiFoto={neuesFoto} />
+      {album.fotos.length > 1 && <p className="admin-hinweis" aria-live="polite">{ordnet ? 'Reihenfolge wird gespeichert …' : 'Mit ← und → ordnen. Das erste Foto ist das Titelbild in der Galerie.'}</p>}
 
       {album.fotos.length > 0 && (
         <ul className="admin-fotos">
-          {album.fotos.map((f) => (
-            <Foto key={f.id} albumId={album.id} foto={f} beiEntfernt={entfernt} beiFehler={setFehler} />
+          {album.fotos.map((f, nr) => (
+            <Foto key={f.id} albumId={album.id} foto={f} nr={nr} anzahl={album.fotos.length}
+              beiVerschieben={verschieben} beiEntfernt={entfernt} beiFehler={setFehler} />
           ))}
         </ul>
       )}

@@ -237,3 +237,31 @@
 }
 .admin-editor input[type="number"] { justify-self: start; width: 8em; }
 .admin-editor > h3.admin-unterkopf { font-size: 1.15rem; }
+
+.admin-foto-bild { position: relative; }
+.admin-titelbild {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  padding: 2px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--logo-ocker);
+  border-radius: 999px;
+}
+.admin-ordnen { display: flex; flex-wrap: wrap; gap: 8px; }
+.admin-ordnen button {
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0 12px;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.admin-ordnen button:disabled { opacity: 0.35; cursor: default; }
+.admin-alben li { display: grid; gap: 8px; }
