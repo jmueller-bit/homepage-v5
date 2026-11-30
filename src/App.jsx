@@ -20,6 +20,7 @@ const Initiativbewerbung = lazy(() =>
 );
 const Kontakt = lazy(() => import('./pages/Kontakt'));
 const Gallery = lazy(() => import('./pages/Gallery'));
+const Termine = lazy(() => import('./pages/Termine'));
 const Impressum = lazy(() => import('./pages/Impressum'));
 const Datenschutz = lazy(() => import('./pages/Datenschutz'));
 const Admin = lazy(() => import('./pages/admin/Admin'));
@@ -66,6 +67,7 @@ export function AppInhalt() {
             <Route path="/karriere" element={<Karriere />} />
             <Route path="/kontakt" element={<Kontakt />} />
             <Route path="/galerie" element={<Gallery />} />
+            <Route path="/termine" element={<Termine />} />
             <Route path="/impressum" element={<Impressum />} />
             <Route path="/datenschutz" element={<Datenschutz />} />
             <Route path="/sitemap" element={<Sitemap />} />

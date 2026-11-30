@@ -1,0 +1,14 @@
+.termine-liste { list-style: none; border-top: 1px solid var(--rule); }
+
+.page-inhalt .termine-liste li {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 24px 4px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.termine-datum { font-weight: 700; color: var(--bereich-text); }
+.page-inhalt .termine-titel { margin: 0; font-size: 1.4rem; }
+.termine-meta { color: var(--ink-muted); }
+.termine-knoepfe { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-top: 8px; }

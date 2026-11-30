@@ -31,6 +31,7 @@ export const NAV = [
     children: [
       { path: '/schulleben', label: 'Übersicht' },
       { path: '/schulleben/news', label: 'Aktuelles' },
+      { path: '/termine', label: 'Termine' },
       { path: '/galerie', label: 'Galerie' },
     ],
   },

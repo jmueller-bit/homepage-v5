@@ -12,6 +12,7 @@ import { ALBEN, FAMILIENWORKSHOP, BAND } from '../data/bilder';
 import BildBand from '../components/BildBand';
 import PageMeta from '../components/PageMeta';
 import { useImBrowser } from '../hooks/useImBrowser';
+import KalenderKnopf from '../components/KalenderKnopf';
 
 // Alle Inhalte: docs/analyse/inhalte/ (Live-Seite), nichts erfunden
 
@@ -40,6 +41,7 @@ function TerminKarte({ id, termine }) {
         <p className="termin-datum">&nbsp;</p>
         <p className="termin-meta">&nbsp;</p>
         <span className="btn btn-primary ist-platzhalter" aria-hidden="true">Teilnahme anfragen</span>
+        <div className="termin-mehr ist-platzhalter" aria-hidden="true"><span className="termin-link">In meinen Kalender</span></div>
       </aside>
     );
   }
@@ -64,6 +66,10 @@ function TerminKarte({ id, termine }) {
         {[termin.zeit, termin.ort].filter(Boolean).join(' · ')}
       </p>
       <Link to="/kontakt" className="btn btn-primary">Teilnahme anfragen</Link>
+      <div className="termin-mehr">
+        <KalenderKnopf termin={termin} className="termin-link" />
+        <Link to="/termine" className="termin-link">Alle Termine</Link>
+      </div>
     </aside>
   );
 }
