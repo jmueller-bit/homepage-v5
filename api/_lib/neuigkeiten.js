@@ -4,24 +4,57 @@ import { veroeffentliche, archiviereWennUnbenutzt, istNewsFoto } from './assets.
 
 // --- Reine Hilfen (getestet in neuigkeiten.test.mjs) ---
 
-const absatz = (wert) => ({ nodeType: 'paragraph', data: {}, content: [{ nodeType: 'text', value: wert, marks: [], data: {} }] })
 const fotoBlock = (id) => ({ nodeType: 'embedded-asset-block', data: { target: { sys: { type: 'Link', linkType: 'Asset', id } } }, content: [] })
+const textKnoten = (value, fett = false) => ({ nodeType: 'text', value, marks: fett ? [{ type: 'bold' }] : [], data: {} })
+
+// Kleine Auszeichnung im Editor: **fett** und [Linktext](https://…) bzw. [Text](mailto:…)
+const AUSZEICHNUNG = /\*\*(.+?)\*\*|\[([^\]\n]+)\]\(((?:https?:\/\/|mailto:)[^\s)]+)\)/g
+
+export function zeileZuKnoten(zeile) {
+  const knoten = []
+  let rest = 0
+  for (const m of zeile.matchAll(AUSZEICHNUNG)) {
+    if (m.index > rest) knoten.push(textKnoten(zeile.slice(rest, m.index)))
+    if (m[1] !== undefined) knoten.push(textKnoten(m[1], true))
+    else knoten.push({ nodeType: 'hyperlink', data: { uri: m[3] }, content: [textKnoten(m[2])] })
+    rest = m.index + m[0].length
+  }
+  if (rest < zeile.length) knoten.push(textKnoten(zeile.slice(rest)))
+  // Contentful verlangt Text am Anfang und Ende eines Absatzes (notfalls leer)
+  if (knoten[0]?.nodeType !== 'text') knoten.unshift(textKnoten(''))
+  if (knoten.at(-1).nodeType !== 'text') knoten.push(textKnoten(''))
+  return knoten
+}
 
 // Text (jede Zeile ein Absatz) und Fotos (am Ende) als Contentful-Rich-Text
 export function zuRichText(text, fotoIds) {
-  const absaetze = text.split(/\n+/).map((z) => z.trim()).filter(Boolean).map(absatz)
+  const absaetze = text.split(/\n+/).map((z) => z.trim()).filter(Boolean)
+    .map((z) => ({ nodeType: 'paragraph', data: {}, content: zeileZuKnoten(z) }))
   return { nodeType: 'document', data: {}, content: [...absaetze, ...fotoIds.map(fotoBlock)] }
 }
 
-// Nur „einfache“ Beiträge (Absätze ohne Formatierung + Fotos) sind hier bearbeitbar – sonst ginge Formatierung verloren
+const nurFett = (t) => (t.marks || []).every((m) => m.type === 'bold')
+const ohneUmbruch = (t) => !(t.value || '').includes('\n')
+const einfacherText = (t) => t.nodeType === 'text' && nurFett(t) && ohneUmbruch(t)
+const einfacherLink = (k) =>
+  k.nodeType === 'hyperlink' && /^(https?:\/\/|mailto:)/.test(k.data?.uri || '') &&
+  k.content.every((t) => t.nodeType === 'text' && !(t.marks || []).length && ohneUmbruch(t))
+
+const knotenZuText = (k) => {
+  if (k.nodeType === 'hyperlink') return `[${k.content.map((t) => t.value).join('')}](${k.data.uri})`
+  return (k.marks || []).length && k.value.trim() ? `**${k.value}**` : k.value || ''
+}
+
+// Bearbeitbar sind Absätze mit normalem oder fettem Text, Links und Fotos. Alles andere (Überschriften, Listen,
+// Kursiv …) ginge beim Speichern verloren – solche Einträge bleiben in der Verwaltung nur lesbar.
 export function vonRichText(doc) {
   const knoten = doc?.content || []
-  const einfacherAbsatz = (n) =>
-    n.nodeType === 'paragraph' && n.content.every((t) => t.nodeType === 'text' && !(t.marks || []).length && !(t.value || '').includes('\n'))
+  const einfacherAbsatz = (n) => n.nodeType === 'paragraph' && n.content.every((k) => einfacherText(k) || einfacherLink(k))
   const einfach = knoten.every((n) => einfacherAbsatz(n) || n.nodeType === 'embedded-asset-block')
+  const zeile = (n) => (einfacherAbsatz(n) ? n.content.map(knotenZuText) : n.content.map((t) => t.value || '')).join('')
   return {
     einfach,
-    text: knoten.filter((n) => n.nodeType === 'paragraph').map((n) => n.content.map((t) => t.value || '').join('')).filter((z) => z.trim()).join('\n\n'),
+    text: knoten.filter((n) => n.nodeType === 'paragraph').map(zeile).filter((z) => z.trim()).join('\n\n'),
     fotoIds: knoten.filter((n) => n.nodeType === 'embedded-asset-block').map((n) => n.data.target.sys.id),
   }
 }

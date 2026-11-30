@@ -276,3 +276,18 @@
 }
 .admin-beitrag-status.ist-entwurf { background: var(--paper-deep); }
 .admin-beitrag-status.ist-geaendert { background: var(--ocker-tint); }
+
+.admin-textfeld { display: grid; gap: 6px; }
+.admin-textfeld textarea { width: 100%; }
+.admin-werkzeuge { display: flex; gap: 8px; }
+.admin-werkzeuge button {
+  min-height: 40px;
+  padding: 0 14px;
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.admin-textfeld .admin-hinweis { margin: 0; font-size: 0.85rem; }

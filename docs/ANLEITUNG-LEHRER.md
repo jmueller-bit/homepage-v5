@@ -33,9 +33,9 @@ Ein Foto weg: **Entfernen**. Es ist dann nicht mehr zu sehen, wird aber nicht en
 ## Einen Beitrag für „Aktuelles“ schreiben
 
 1. **Neuigkeiten** → **Neuen Beitrag schreiben**.
-2. **Titel**, **Datum** (ist auf heute gestellt) und **Text**. Jede neue Zeile wird ein eigener Absatz.
+2. **Titel**, **Datum** (ist auf heute gestellt) und **Text**. Jede neue Zeile wird ein eigener Absatz. Für **Fett** oder einen **Link**: Wort markieren und den Knopf über dem Textfeld antippen.
 3. Fotos dazu: Häkchen setzen → **Fotos hinzufügen**. Das erste Foto wird das Titelbild.
-4. **Veröffentlichen**. Die ersten zwei Sätze erscheinen als Vorschau.
+4. **Veröffentlichen**, oder **Als Entwurf speichern**, wenn noch jemand drüberlesen soll. Die ersten zwei Sätze erscheinen als Vorschau.
 
 Ändern: Beitrag in der Liste antippen → ändern → **Änderungen veröffentlichen**.
 Wieder weg: Beitrag öffnen → **Von der Website nehmen**.

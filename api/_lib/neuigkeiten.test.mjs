@@ -10,7 +10,26 @@ const zurueck = vonRichText(doc)
 assert.deepEqual(zurueck, { einfach: true, text: 'Erster Absatz.\n\nZweiter Absatz\n\nDritter', fotoIds: ['foto1', 'foto2'] })
 
 const fett = { nodeType: 'document', content: [{ nodeType: 'paragraph', content: [{ nodeType: 'text', value: 'x', marks: [{ type: 'bold' }] }] }] }
-assert.equal(vonRichText(fett).einfach, false, 'Fettschrift wäre beim Bearbeiten verloren')
+assert.equal(vonRichText(fett).einfach, true, 'Fettschrift ist jetzt bearbeitbar')
+assert.equal(vonRichText(fett).text, '**x**')
+const kursiv = { nodeType: 'document', content: [{ nodeType: 'paragraph', content: [{ nodeType: 'text', value: 'x', marks: [{ type: 'italic' }] }] }] }
+assert.equal(vonRichText(kursiv).einfach, false, 'Kursiv wäre verloren')
+
+// **fett** und [Link](url) hin und zurück
+const z = zuRichText('Wir **feiern** am Freitag. Infos [hier](https://example.org/a?b=1) und [Mail](mailto:office@x.at).', [])
+const k = z.content[0].content
+assert.deepEqual(k.map((n) => n.nodeType), ['text', 'text', 'text', 'hyperlink', 'text', 'hyperlink', 'text'])
+assert.deepEqual(k[1].marks, [{ type: 'bold' }])
+assert.equal(k[3].data.uri, 'https://example.org/a?b=1')
+assert.equal(k[3].content[0].value, 'hier')
+assert.equal(vonRichText(z).einfach, true)
+assert.equal(vonRichText(z).text, 'Wir **feiern** am Freitag. Infos [hier](https://example.org/a?b=1) und [Mail](mailto:office@x.at).')
+const anfang = zuRichText('[Link](https://a.at) am Anfang', []).content[0].content
+assert.equal(anfang[0].nodeType, 'text', 'Absatz beginnt mit Text (Contentful-Regel)')
+assert.equal(anfang[anfang.length - 1].nodeType, 'text', 'Absatz endet mit Text')
+assert.equal(zuRichText('[böse](javascript:alert(1))', []).content[0].content.some((n) => n.nodeType === 'hyperlink'), false, 'nur http(s)/mailto')
+const fremdLink = { nodeType: 'document', content: [{ nodeType: 'paragraph', content: [{ nodeType: 'text', value: '', marks: [] }, { nodeType: 'hyperlink', data: { uri: 'ftp://x' }, content: [{ nodeType: 'text', value: 'x', marks: [] }] }] }] }
+assert.equal(vonRichText(fremdLink).einfach, false)
 const liste = { nodeType: 'document', content: [{ nodeType: 'unordered-list', content: [] }] }
 assert.equal(vonRichText(liste).einfach, false)
 assert.equal(vonRichText(undefined).einfach, true)

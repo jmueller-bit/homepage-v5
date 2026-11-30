@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import AdminRahmen from './AdminRahmen';
+import TextFeld from './TextFeld';
 import FotoUpload from './FotoUpload';
 import { ladeBeitrag, speichereBeitrag, entferneBeitrag, fotoFuerBeitrag } from './adminApi';
 
@@ -82,7 +83,7 @@ function Editor() {
       <input id="b-datum" type="date" value={beitrag.datum} onChange={setze('datum')} required />
 
       <label htmlFor="b-text">Text</label>
-      <textarea id="b-text" value={beitrag.text} onChange={setze('text')} rows={12} maxLength={20000} required
+      <TextFeld id="b-text" value={beitrag.text} onChange={setze('text')} rows={12} maxLength={20000} required
         placeholder="Jede neue Zeile wird ein eigener Absatz. Die ersten zwei Sätze erscheinen als Vorschau." />
 
       <h2 className="admin-unterkopf">Fotos</h2>

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import AdminRahmen from './AdminRahmen';
+import TextFeld from './TextFeld';
 import FotoUpload from './FotoUpload';
 import { useListe } from './useListe';
 import { fotoFuerTeam } from './adminApi';
@@ -28,7 +29,7 @@ function TeamVerwaltung() {
         <input id="p-funktion" value={form.funktion} onChange={setze('funktion')} minLength={2} maxLength={200} required placeholder="z. B. Lehrerin Primaria I" />
         <label htmlFor="p-text">Beschreibung (freiwillig)</label>
         {form.einfach
-          ? <textarea id="p-text" value={form.beschreibung} onChange={setze('beschreibung')} rows={6} maxLength={5000} />
+          ? <TextFeld id="p-text" value={form.beschreibung} onChange={setze('beschreibung')} rows={6} maxLength={5000} />
           : <p id="p-text" className="admin-hinweis">Die Beschreibung hat Formatierungen und bleibt unverändert. Ändern bitte in Contentful.</p>}
         <label htmlFor="p-reihe">Reihenfolge (kleinere Zahl steht weiter oben)</label>
         <input id="p-reihe" type="number" min="0" max="999" step="1" value={form.reihenfolge ?? ''} onChange={setze('reihenfolge')} />

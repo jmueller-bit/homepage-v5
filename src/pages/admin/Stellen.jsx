@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import AdminRahmen from './AdminRahmen';
+import TextFeld from './TextFeld';
 import { useListe } from './useListe';
 import { pdfFuerStelle } from './adminApi';
 
@@ -54,7 +55,7 @@ function StellenVerwaltung() {
         <input id="s-kurz" value={form.kurz} onChange={setze('kurz')} minLength={2} maxLength={300} required placeholder="z. B. Teilzeit, ab September" />
         <label htmlFor="s-text">Beschreibung</label>
         {form.einfach
-          ? <textarea id="s-text" value={form.text} onChange={setze('text')} rows={10} maxLength={20000} required placeholder="Aufgaben, Anforderungen, was wir bieten … Jede neue Zeile wird ein Absatz." />
+          ? <TextFeld id="s-text" value={form.text} onChange={setze('text')} rows={10} maxLength={20000} required placeholder="Aufgaben, Anforderungen, was wir bieten … Jede neue Zeile wird ein Absatz." />
           : <p id="s-text" className="admin-hinweis">Die Beschreibung hat Formatierungen und bleibt unverändert. Ändern bitte in Contentful.</p>}
 
         <h3 className="admin-unterkopf">Ausschreibung als PDF (freiwillig)</h3>

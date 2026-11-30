@@ -21,7 +21,7 @@ assert.equal(pruefePerson({ name: 'Anna', funktion: 'Lehrerin', reihenfolge: '' 
 assert.throws(() => pruefePerson({ name: 'Anna', funktion: 'Lehrerin', reihenfolge: '1.5' }), Eingabefehler)
 assert.throws(() => pruefePerson({ name: 'Anna', funktion: 'Lehrerin', foto: '../x' }), Eingabefehler)
 assert.throws(() => pruefePerson({ name: 'Anna', funktion: '' }), Eingabefehler)
-const fett = { nodeType: 'document', content: [{ nodeType: 'paragraph', content: [{ nodeType: 'text', value: 'x', marks: [{ type: 'bold' }] }] }] }
+const fett = { nodeType: 'document', content: [{ nodeType: 'paragraph', content: [{ nodeType: 'text', value: 'x', marks: [{ type: 'italic' }] }] }] }
 const p = zuPerson({ sys: { id: 'p' }, fields: { name: { 'en-US': 'A' }, funktion: { 'en-US': 'B' }, beschreibung: { 'en-US': fett } } })
 assert.equal(p.einfach, false, 'formatierte Beschreibung bleibt geschützt')
 assert.equal(p.foto, null)
