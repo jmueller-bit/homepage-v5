@@ -1,9 +1,8 @@
-import { pruefeGoogleToken, erstelleSitzung, sitzungsCookie, gleicheHerkunft, json } from '../_lib/sitzung.js'
-import { aktuelleRolle } from '../_lib/redakteure.js'
+import { pruefeGoogleToken, erstelleSitzung, sitzungsCookie, json } from './sitzung.js'
+import { aktuelleRolle } from './redakteure.js'
 
 // shortcut: kein eigenes Rate-Limit; ohne gültiges Google-Token passiert nichts. Bei Missbrauch Vercel-Firewall-Regel für /api/auth setzen.
-export async function POST(request) {
-  if (!gleicheHerkunft(request)) return json({ success: false, error: 'Ungültige Herkunft' }, 403)
+export async function anmelden(request) {
 
   let credential
   try {

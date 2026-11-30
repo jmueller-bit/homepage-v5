@@ -16,9 +16,9 @@ async function anfrage(pfad, { body, ...optionen } = {}) {
   return daten.data
 }
 
-export const holeSitzung = () => anfrage('/api/auth/me')
-export const anmelden = (credential) => anfrage('/api/auth/login', { method: 'POST', body: { credential } })
-export const abmelden = () => anfrage('/api/auth/logout', { method: 'POST' })
+export const holeSitzung = () => anfrage('/api/auth')
+export const anmelden = (credential) => anfrage('/api/auth?aktion=login', { method: 'POST', body: { credential } })
+export const abmelden = () => anfrage('/api/auth?aktion=logout', { method: 'POST' })
 
 export const ladeAlben = () => anfrage('/api/alben')
 export const ladeAlbum = (id) => anfrage(`/api/alben?id=${encodeURIComponent(id)}`)
@@ -38,9 +38,9 @@ export const entferne = (art, id) => anfrage(`/api/${art}`, { method: 'DELETE', 
 
 // Foto ins Album (sofort online) bzw. für einen Beitrag (online erst mit dem Speichern des Beitrags)
 export const fotoInsAlbum = (album) => (blob, name, beiFortschritt) => sendeFoto('/api/foto', { album, name }, blob, beiFortschritt)
-export const fotoFuerBeitrag = (blob, name, beiFortschritt) => sendeFoto('/api/news-foto', { name }, blob, beiFortschritt)
-export const pdfFuerStelle = (blob, name, beiFortschritt) => sendeFoto('/api/stelle-anhang', { name }, blob, beiFortschritt)
-export const fotoFuerTeam = (blob, name, beiFortschritt) => sendeFoto('/api/news-foto', { name, zweck: 'team' }, blob, beiFortschritt)
+export const fotoFuerBeitrag = (blob, name, beiFortschritt) => sendeFoto('/api/datei', { name, zweck: 'neuigkeit' }, blob, beiFortschritt)
+export const pdfFuerStelle = (blob, name, beiFortschritt) => sendeFoto('/api/datei', { name, zweck: 'stelle' }, blob, beiFortschritt)
+export const fotoFuerTeam = (blob, name, beiFortschritt) => sendeFoto('/api/datei', { name, zweck: 'team' }, blob, beiFortschritt)
 
 // XMLHttpRequest statt fetch, weil nur so der Upload-Fortschritt sichtbar wird
 function sendeFoto(pfad, angaben, blob, beiFortschritt) {
