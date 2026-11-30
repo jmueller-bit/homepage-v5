@@ -6,6 +6,7 @@ const BEREICHE = [
   { titel: 'Neuigkeiten', text: 'Beiträge schreiben, ändern, von der Seite nehmen', rollen: ['lehrer', 'admin'], pfad: '/admin/neuigkeiten' },
   { titel: 'Termine', text: 'Termine für die Startseite eintragen', rollen: ['lehrer', 'admin'], pfad: '/admin/termine' },
   { titel: 'Team', text: 'Personen und Porträts pflegen', rollen: ['admin'], pfad: '/admin/team' },
+  { titel: 'Stellen', text: 'Stellenanzeigen mit PDF veröffentlichen und entfernen', rollen: ['admin'], pfad: '/admin/stellen' },
   { titel: 'Zugänge', text: 'Lehrer:innen freigeben oder Zugang entziehen', rollen: ['admin'], pfad: '/admin/zugaenge' },
 ];
 

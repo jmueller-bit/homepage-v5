@@ -10,6 +10,7 @@ export function passtZumTyp(b, typ) {
   if (typ === 'image/jpeg') return hex(b, 0, 3) === 'ffd8ff'
   if (typ === 'image/png') return hex(b, 0, 8) === '89504e470d0a1a0a'
   if (typ === 'image/webp') return hex(b, 0, 4) === '52494646' && hex(b, 8, 12) === '57454250'
+  if (typ === 'application/pdf') return hex(b, 0, 5) === '255044462d' // %PDF-
   return false
 }
 
@@ -17,11 +18,20 @@ export function passtZumTyp(b, typ) {
 export async function leseFotoAnfrage(request, praefix = '') {
   const p = new URL(request.url).searchParams
   if (p.get('einwilligung') !== 'ja') throw new Eingabefehler('Bitte bestätigen, dass die Eltern zugestimmt haben.')
+  return leseDatei(request, praefix, { typen: TYPEN, was: 'Foto', falsch: 'Nur JPEG-, PNG- oder WebP-Fotos.' })
+}
+
+// PDF-Anhang (z. B. Stellenausschreibung)
+export const lesePdfAnfrage = (request, praefix) =>
+  leseDatei(request, praefix, { typen: ['application/pdf'], was: 'PDF', falsch: 'Bitte eine PDF-Datei wählen.' })
+
+async function leseDatei(request, praefix, { typen, was, falsch }) {
+  const p = new URL(request.url).searchParams
   const typ = (request.headers.get('content-type') || '').split(';')[0]
-  if (!TYPEN.includes(typ)) throw new Eingabefehler('Nur JPEG-, PNG- oder WebP-Fotos.')
+  if (!typen.includes(typ)) throw new Eingabefehler(falsch)
   const bytes = new Uint8Array(await request.arrayBuffer())
-  if (!bytes.length || bytes.length > MAX_BYTES) throw new Eingabefehler('Das Foto ist zu groß.')
-  if (!passtZumTyp(bytes, typ)) throw new Eingabefehler('Die Datei ist kein gültiges Foto.')
+  if (!bytes.length || bytes.length > MAX_BYTES) throw new Eingabefehler(`Die Datei ist zu groß (höchstens 4 MB).`)
+  if (!passtZumTyp(bytes, typ)) throw new Eingabefehler(`Die Datei ist kein gültiges ${was}.`)
   const endung = typ.split('/')[1].replace('jpeg', 'jpg')
   const dateiname = `${praefix}${(p.get('name') || 'foto').replace(/[^\w.-]+/g, '-').slice(0, 60)}.${endung}`
   const beschreibung = pruefeBeschreibung(p.get('beschreibung'))
@@ -54,7 +64,7 @@ export async function legeFotoAn({ bytes, typ, dateiname, beschreibung, titel },
     await cma(`/assets/${asset.sys.id}/files/${SPRACHE}/process`, { method: 'PUT', version: asset.sys.version })
     const fertig = await warteAufVerarbeitung(asset.sys.id)
     if (veroeffentlichen) await cma(`/assets/${asset.sys.id}/published`, { method: 'PUT', version: fertig.sys.version })
-    return { id: asset.sys.id, url: `https:${feld(fertig.fields, 'file').url}`, beschreibung }
+    return { id: asset.sys.id, url: `https:${feld(fertig.fields, 'file').url}`, beschreibung, name: dateiname }
   } catch (e) {
     await raeumeAuf(asset.sys.id)
     throw e
@@ -62,11 +72,11 @@ export async function legeFotoAn({ bytes, typ, dateiname, beschreibung, titel },
 }
 
 // Fotos aus der Verwaltung tragen je Zweck ein Präfix im Dateinamen (vom Server gesetzt, nicht fälschbar)
-export const PRAEFIX = { neuigkeit: 'neuigkeit-', team: 'team-' }
+export const PRAEFIX = { neuigkeit: 'neuigkeit-', team: 'team-', stelle: 'stelle-' }
 export const NEWS_PRAEFIX = PRAEFIX.neuigkeit
-export const istEigenesFoto = (asset, praefix) => {
+export const istEigenesFoto = (asset, praefix, typ = 'image/') => {
   const datei = feld(asset?.fields, 'file')
-  return !!datei?.fileName?.startsWith(praefix) && !!datei.contentType?.startsWith('image/') && !asset.sys.archivedVersion
+  return !!datei?.fileName?.startsWith(praefix) && !!datei.contentType?.startsWith(typ) && !asset.sys.archivedVersion
 }
 export const istNewsFoto = (asset) => istEigenesFoto(asset, PRAEFIX.neuigkeit)
 

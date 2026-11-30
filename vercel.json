@@ -25,6 +25,9 @@
     },
     "api/news-foto.js": {
       "maxDuration": 60
+    },
+    "api/stelle-anhang.js": {
+      "maxDuration": 60
     }
   },
   "cleanUrls": true

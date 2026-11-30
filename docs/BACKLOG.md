@@ -7,7 +7,7 @@ Stand: 29. November 2026. Reihenfolge = Priorität. Jeder Punkt endet in einem e
 | 1 | ~~Pre-Rendering~~ ✔ erledigt 29.11.2026 | Eltern | mittel |
 | 2 | Umzug auf die endgültige Domain | alle | klein bis mittel |
 | 3 | Termine: Kalender-Datei (.ics) und Terminliste | Eltern | klein |
-| 4 | Stellenanzeigen in der Verwaltung | Schulleitung | klein |
+| 4 | ~~Stellenanzeigen in der Verwaltung~~ ✔ erledigt 30.11.2026 | Schulleitung | klein |
 | 5 | Anfrage für ein Kennenlerngespräch (Formular → E-Mail) | Eltern | mittel |
 | 6 | Fotos im Album ordnen, Titelbild wählen | Lehrer:innen | klein |
 | 7 | Beiträge als Entwurf speichern | Lehrer:innen | klein |

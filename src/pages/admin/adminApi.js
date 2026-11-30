@@ -39,6 +39,7 @@ export const entferne = (art, id) => anfrage(`/api/${art}`, { method: 'DELETE', 
 // Foto ins Album (sofort online) bzw. für einen Beitrag (online erst mit dem Speichern des Beitrags)
 export const fotoInsAlbum = (album) => (blob, name, beiFortschritt) => sendeFoto('/api/foto', { album, name }, blob, beiFortschritt)
 export const fotoFuerBeitrag = (blob, name, beiFortschritt) => sendeFoto('/api/news-foto', { name }, blob, beiFortschritt)
+export const pdfFuerStelle = (blob, name, beiFortschritt) => sendeFoto('/api/stelle-anhang', { name }, blob, beiFortschritt)
 export const fotoFuerTeam = (blob, name, beiFortschritt) => sendeFoto('/api/news-foto', { name, zweck: 'team' }, blob, beiFortschritt)
 
 // XMLHttpRequest statt fetch, weil nur so der Upload-Fortschritt sichtbar wird
