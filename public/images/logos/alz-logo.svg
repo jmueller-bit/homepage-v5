@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 126 120" width="126" height="120" role="img" aria-label="Astrid Lindgren Zentrum">
+  <g transform="translate(-100 4.6)">
+    <path d="M104.2 90.2 V20.8 A20.8 20.8 0 0 1 125 0 H162.5 V10.6 H125 A10.2 10.2 0 0 0 114.8 20.8 V90.2 Z" fill="#F7A600"/>
+    <path d="M162.5 19.7 H178 A20.8 20.8 0 0 1 198.8 40.5 V90 A10.2 10.2 0 0 0 209 100.2 H222 V110.8 H209 A20.8 20.8 0 0 1 188.2 90 V40.5 A10.2 10.2 0 0 0 178 30.3 H162.5 Z" fill="#5D9345"/>
+    <path d="M157.2 5.3 A5.3 5.3 0 0 1 167.8 5.3 V69.3 A10.2 10.2 0 0 0 178 79.5 H222 V90.1 H178 A20.8 20.8 0 0 1 157.2 69.3 Z" fill="#C7362A"/>
+  </g>
+</svg>

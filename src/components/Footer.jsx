@@ -9,7 +9,7 @@ function Footer() {
       <div className="footer-container">
         <div className="footer-grid">
           <div className="footer-col">
-            <img src="/images/logos/alz-logo-wortmarke.png" alt="Astrid Lindgren Zentrum" className="footer-logo" width="223" height="160" loading="lazy" />
+            <img src="/images/logos/alz-logo-wortmarke.svg" alt="Astrid Lindgren Zentrum" className="footer-logo" width="223" height="160" loading="lazy" />
             <p className="footer-desc">
               Schule für ganzheitliches Lernen mit Öffentlichkeitsrecht, 1. bis 9. Schulstufe.
             </p>

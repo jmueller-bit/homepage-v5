@@ -20,7 +20,7 @@ function Header() {
       <div className="header-container">
         <Link to="/" className="logo" onClick={close}>
           {/* Original-Logo der Live-Seite, weißer Hintergrund freigestellt */}
-          <img src="/images/logos/alz-logo-wortmarke.png" alt="Astrid Lindgren Zentrum – Startseite" className="logo-bild" width="223" height="160" />
+          <img src="/images/logos/alz-logo-wortmarke.svg" alt="Astrid Lindgren Zentrum – Startseite" className="logo-bild" width="223" height="160" />
         </Link>
 
         <button
