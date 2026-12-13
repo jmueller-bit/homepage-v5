@@ -1,3 +1,5 @@
+import { Eingabefehler } from './eingabe.js'
+
 // Besuchsstatistik über die Vercel Web Analytics REST API (nur für Admins, Token bleibt am Server).
 const STANDARD_PROJEKT = 'prj_ie6VVTZ3NNAP07glbJhBPoCDcwjS'
 const STANDARD_TEAM = 'team_FVSkndMLRtBi0z7sDmaMQF6i'
@@ -18,8 +20,8 @@ export function parseTage(wert) {
 
 export function zeitraum(tage, jetzt = new Date()) {
   const bis = new Date(jetzt.getTime())
-  const von = new Date(jetzt.getTime() - tage * 24 * 3600 * 1000)
-  return { since: von.toISOString(), until: bis.toISOString() }
+  const von = new Date(jetzt.getTime() - (tage - 1) * 24 * 3600 * 1000)
+  return { since: von.toISOString().slice(0, 10), until: bis.toISOString().slice(0, 10) }
 }
 
 const zahl = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0)
@@ -78,12 +80,17 @@ async function frageVercel(pfad, params, token) {
     if (v !== undefined && v !== '') url.searchParams.set(k, String(v))
   }
   const antwort = await fetch(url, { headers: { authorization: `Bearer ${token}` } })
-  if (antwort.status === 401 || antwort.status === 403) {
-    throw new Error('Vercel-Token ungültig oder ohne Berechtigung für Web Analytics.')
-  }
   if (!antwort.ok) {
-    const text = (await antwort.text()).slice(0, 200)
-    throw new Error(`Vercel Web Analytics ${antwort.status}: ${text}`)
+    const roh = await antwort.text()
+    let meldung = roh.slice(0, 200)
+    try {
+      const j = JSON.parse(roh)
+      meldung = j?.error?.message || j?.message || meldung
+    } catch { /* Klartext behalten */ }
+    if (antwort.status === 401 || antwort.status === 403) {
+      throw new Eingabefehler(`Vercel-Zugriff abgelehnt (${antwort.status}): ${meldung}`)
+    }
+    throw new Eingabefehler(`Vercel Web Analytics (${antwort.status} bei ${pfad}): ${meldung}`)
   }
   return antwort.json()
 }

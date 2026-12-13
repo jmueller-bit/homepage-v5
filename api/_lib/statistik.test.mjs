@@ -7,8 +7,8 @@ assert.equal(parseTage('999'), 30, 'ungültiger Zeitraum fällt auf 30 zurück')
 assert.equal(parseTage(null), 30)
 
 const z = zeitraum(7, new Date('2026-12-13T12:00:00Z'))
-assert.equal(z.since, '2026-12-06T12:00:00.000Z')
-assert.equal(z.until, '2026-12-13T12:00:00.000Z')
+assert.equal(z.since, '2026-12-07')
+assert.equal(z.until, '2026-12-13')
 
 assert.deepEqual(extrahiereGesamt({ data: { visitors: 42, pageviews: 120 } }), { besucher: 42, aufrufe: 120 })
 assert.deepEqual(extrahiereGesamt({ data: [{ devices: 10, pageViews: 25 }] }), { besucher: 10, aufrufe: 25 })
