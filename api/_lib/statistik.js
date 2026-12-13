@@ -38,7 +38,7 @@ export function extrahiereZeilen(antwort, feld, { standard = '', uebersetze = (v
   const liste = Array.isArray(antwort?.data) ? antwort.data : Array.isArray(antwort) ? antwort : []
   return liste
     .map((zeile) => {
-      const roh = zeile[feld] ?? zeile.key ?? zeile.value ?? ''
+      const roh = zeile[feld] ?? zeile.timestamp ?? zeile.key ?? zeile.value ?? ''
       const text = String(roh || '').trim()
       return {
         name: text ? uebersetze(text) : standard,
@@ -50,7 +50,7 @@ export function extrahiereZeilen(antwort, feld, { standard = '', uebersetze = (v
 }
 
 export function baueStatistik({ tage, gesamt, verlauf, seiten, herkunft, geraete }) {
-  const tagesListe = extrahiereZeilen(verlauf, 'day')
+  const tagesListe = extrahiereZeilen(verlauf, 'timestamp')
     .map((z) => ({ tag: z.name.slice(0, 10), besucher: z.besucher, aufrufe: z.aufrufe }))
     .sort((a, b) => a.tag.localeCompare(b.tag))
   const summen = extrahiereGesamt(gesamt)
@@ -58,13 +58,21 @@ export function baueStatistik({ tage, gesamt, verlauf, seiten, herkunft, geraete
   if (!summen.aufrufe && tagesListe.length) {
     summen.aufrufe = tagesListe.reduce((s, t) => s + t.aufrufe, 0)
   }
+  const sortiereMitSonstigeUnten = (liste, sonstige) =>
+    liste.sort((a, b) => (a.name === sonstige) - (b.name === sonstige) || b.aufrufe - a.aufrufe)
   return {
     eingerichtet: true,
     tage,
     ...summen,
     verlauf: tagesListe,
-    seiten: extrahiereZeilen(seiten, 'requestPath', { standard: '/' }).sort((a, b) => b.aufrufe - a.aufrufe),
-    herkunft: extrahiereZeilen(herkunft, 'referrerHostname', { standard: 'Direkt' }).sort((a, b) => b.aufrufe - a.aufrufe),
+    seiten: sortiereMitSonstigeUnten(
+      extrahiereZeilen(seiten, 'requestPath', { standard: '/', uebersetze: (v) => (v === 'Others' ? 'Weitere Seiten' : v) }),
+      'Weitere Seiten'
+    ),
+    herkunft: sortiereMitSonstigeUnten(
+      extrahiereZeilen(herkunft, 'referrerHostname', { standard: 'Direkt', uebersetze: (v) => (v === 'Others' ? 'Weitere' : v) }),
+      'Weitere'
+    ),
     geraete: extrahiereZeilen(geraete, 'deviceType', {
       standard: 'Unbekannt',
       uebersetze: (v) => GERAETE[v.toLowerCase()] || v,

@@ -21,8 +21,8 @@ assert.deepEqual(
 const out = baueStatistik({
   tage: 7,
   gesamt: { data: { visitors: 50, pageviews: 140 } },
-  verlauf: { data: [{ day: '2026-12-12T00:00:00Z', visitors: 20, pageviews: 55 }, { day: '2026-12-11T00:00:00Z', visitors: 30, pageviews: 85 }] },
-  seiten: { data: [{ requestPath: '/termine', visitors: 15, pageviews: 30 }, { requestPath: '/', visitors: 40, pageviews: 90 }] },
+  verlauf: { data: [{ timestamp: '2026-12-12T00:00:00Z', visitors: 20, pageviews: 55 }, { timestamp: '2026-12-11T00:00:00Z', visitors: 30, pageviews: 85 }] },
+  seiten: { data: [{ requestPath: 'Others', visitors: 25, pageviews: 99 }, { requestPath: '/termine', visitors: 15, pageviews: 30 }, { requestPath: '/', visitors: 40, pageviews: 90 }] },
   herkunft: { data: [{ referrerHostname: '', visitors: 30, pageviews: 70 }] },
   geraete: { data: [{ deviceType: 'mobile', visitors: 35, pageviews: 95 }, { deviceType: 'desktop', visitors: 15, pageviews: 45 }] },
 })
@@ -30,7 +30,7 @@ assert.equal(out.eingerichtet, true)
 assert.equal(out.besucher, 50)
 assert.equal(out.aufrufe, 140)
 assert.deepEqual(out.verlauf.map((t) => t.tag), ['2026-12-11', '2026-12-12'], 'chronologisch sortiert')
-assert.equal(out.seiten[0].name, '/', 'nach Aufrufen absteigend sortiert')
+assert.deepEqual(out.seiten.map((s) => s.name), ['/', '/termine', 'Weitere Seiten'], 'Weitere Seiten ganz unten')
 assert.equal(out.herkunft[0].name, 'Direkt')
 assert.deepEqual(out.geraete.map((g) => g.name), ['Handy', 'Computer'])
 
