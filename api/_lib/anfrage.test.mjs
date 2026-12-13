@@ -3,12 +3,14 @@ import { pruefeAnfrage, mailText, zuVieleAnfragen } from './anfrage.js'
 import { Eingabefehler } from './eingabe.js'
 
 const jetzt = 1_800_000_000_000
-const gut = { name: 'Eva Muster', email: 'eva@example.org', telefon: '', kind: '6 Jahre', nachricht: 'Hallo', website: '', gestartet: jetzt - 20_000 }
+const gut = { name: 'Eva Muster', email: 'eva@example.org', telefon: '', kind: '6 Jahre', nachricht: 'Hallo', website: '', verstrichen: 20_000 }
 
 assert.deepEqual(pruefeAnfrage(gut, jetzt), { name: 'Eva Muster', email: 'eva@example.org', telefon: '', kind: '6 Jahre', nachricht: 'Hallo' })
+assert.ok(pruefeAnfrage({ ...gut, verstrichen: 48 * 3600_000 }, jetzt), 'Tab über Nacht offen bleibt gültig')
+assert.ok(pruefeAnfrage({ ...gut, verstrichen: undefined, gestartet: jetzt - 20_000 }, jetzt), 'alte Formular-Version mit gestartet')
 assert.equal(pruefeAnfrage({ ...gut, website: 'spam.example' }, jetzt), null, 'Honigtopf ausgefüllt')
-assert.equal(pruefeAnfrage({ ...gut, gestartet: jetzt - 1000 }, jetzt), null, 'zu schnell abgeschickt')
-assert.equal(pruefeAnfrage({ ...gut, gestartet: undefined }, jetzt), null, 'ohne Startzeit')
+assert.equal(pruefeAnfrage({ ...gut, verstrichen: 1000 }, jetzt), null, 'zu schnell abgeschickt')
+assert.equal(pruefeAnfrage({ ...gut, verstrichen: undefined, gestartet: undefined }, jetzt), null, 'ohne Zeitangabe')
 assert.throws(() => pruefeAnfrage({ ...gut, email: 'kein-at' }, jetzt), Eingabefehler)
 assert.throws(() => pruefeAnfrage({ ...gut, name: 'E' }, jetzt), Eingabefehler)
 assert.throws(() => pruefeAnfrage({ ...gut, nachricht: 'x'.repeat(2001) }, jetzt), Eingabefehler)

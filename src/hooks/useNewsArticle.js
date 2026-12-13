@@ -20,7 +20,6 @@ export const useNewsArticle = (slug) => {
     try {
       const entry = await getNewsArticleBySlug(slug)
       if (!entry) {
-        setError('Article not found')
         setArticle(null)
       } else {
         setArticle(mapNewsArticle(entry))

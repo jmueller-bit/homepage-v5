@@ -176,9 +176,11 @@ export const getStellenAngebote = async (limit = 50) => {
 }
 
 // Termine – Content-Type „termin“ (titel, datum, uhrzeit, ort); Format wie src/data/termine.js
+// Absteigend laden + umdrehen, damit neue Termine nicht hinter 50 alten verschwinden
 export const getTermine = async () => {
-  const response = await client.getEntries({ content_type: 'termin', order: 'fields.datum', limit: 50 })
+  const response = await client.getEntries({ content_type: 'termin', order: '-fields.datum', limit: 100 })
   return response.items
+    .reverse()
     .filter((item) => item.fields.titel && item.fields.datum)
     .map((item) => ({
       datum: item.fields.datum.slice(0, 10),

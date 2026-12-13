@@ -1,4 +1,5 @@
 import { useParams, Link } from 'react-router-dom'
+import { documentToReactComponents } from '@contentful/rich-text-react-renderer'
 import { useNewsArticle } from '../hooks/useNewsArticle'
 import { formatDate } from '../services/contentfulMapper'
 import NewsError from '../components/NewsError'
@@ -73,100 +74,33 @@ function NewsDetail() {
 
   const categoryColor = categoryColors[category] || 'var(--primary-green)'
 
+  const richTextOptions = {
+    renderNode: {
+      'embedded-asset-block': (node) => {
+        const file = node.data?.target?.fields?.file
+        if (!file?.url) return null
+        return (
+          <figure className="article-image">
+            <img src={`https:${file.url}`} alt={node.data.target.fields.description || node.data.target.fields.title || ''} />
+            {node.data.target.fields.description && (
+              <figcaption>{node.data.target.fields.description}</figcaption>
+            )}
+          </figure>
+        )
+      },
+      hyperlink: (node, children) => (
+        <a href={node.data.uri} target="_blank" rel="noopener noreferrer">{children}</a>
+      ),
+    },
+  }
+
   const renderContent = (content) => {
     if (!content) return null
-
-    if (typeof content === 'string') {
-      return <div className="article-body">{content}</div>
+    if (typeof content === 'string') return <div className="article-body">{content}</div>
+    if (content.nodeType === 'document') {
+      return <div className="article-body">{documentToReactComponents(content, richTextOptions)}</div>
     }
-
-    if (content.nodeType === 'document' && content.content) {
-      return (
-        <div className="article-body">
-          {content.content.map((node, index) => renderNode(node, index))}
-        </div>
-      )
-    }
-
     return null
-  }
-
-  const renderNode = (node, index) => {
-    if (!node) return null
-
-    switch (node.nodeType) {
-      case 'paragraph':
-        return (
-          <p key={index}>
-            {node.content?.map((child, i) => renderInlineNode(child, i))}
-          </p>
-        )
-      case 'heading-1':
-        return <h1 key={index}>{node.content?.map((child, i) => renderInlineNode(child, i))}</h1>
-      case 'heading-2':
-        return <h2 key={index}>{node.content?.map((child, i) => renderInlineNode(child, i))}</h2>
-      case 'heading-3':
-        return <h3 key={index}>{node.content?.map((child, i) => renderInlineNode(child, i))}</h3>
-      case 'unordered-list':
-        return (
-          <ul key={index}>
-            {node.content?.map((item, i) => (
-              <li key={i}>{item.content?.map((child, j) => renderInlineNode(child, j))}</li>
-            ))}
-          </ul>
-        )
-      case 'ordered-list':
-        return (
-          <ol key={index}>
-            {node.content?.map((item, i) => (
-              <li key={i}>{item.content?.map((child, j) => renderInlineNode(child, j))}</li>
-            ))}
-          </ol>
-        )
-      case 'embedded-asset-block':
-        if (node.data?.target?.fields?.file) {
-          const file = node.data.target.fields.file
-          return (
-            <figure key={index} className="article-image">
-              <img src={`https:${file.url}`} alt={node.data.target.fields.title || ''} />
-              {node.data.target.fields.description && (
-                <figcaption>{node.data.target.fields.description}</figcaption>
-              )}
-            </figure>
-          )
-        }
-        return null
-      default:
-        return null
-    }
-  }
-
-  const renderInlineNode = (node, index) => {
-    if (!node) return null
-
-    switch (node.nodeType) {
-      case 'text': {
-        let text = node.value
-        if (node.marks) {
-          node.marks.forEach(mark => {
-            if (mark.type === 'bold') text = <strong key={index}>{text}</strong>
-            if (mark.type === 'italic') text = <em key={index}>{text}</em>
-            if (mark.type === 'underline') text = <u key={index}>{text}</u>
-          })
-        }
-        return text
-      }
-      case 'hyperlink': {
-        const hyperlinkContent = node.content?.map((child, i) => renderInlineNode(child, i))
-        return (
-          <a key={index} href={node.data.uri} target="_blank" rel="noopener noreferrer">
-            {hyperlinkContent}
-          </a>
-        )
-      }
-      default:
-        return null
-    }
   }
 
   return (

@@ -1,6 +1,6 @@
 import { cma, feld, lokal, CmaFehler } from './cma.js'
 import { Eingabefehler, istId, pruefeText, pruefeBeschreibung } from './eingabe.js'
-import { legeFotoAn, archiviere, raeumeAuf } from './assets.js'
+import { legeFotoAn, archiviereWennUnbenutzt, raeumeAuf } from './assets.js'
 
 export { Eingabefehler, istId, pruefeBeschreibung }
 
@@ -136,7 +136,7 @@ async function verlangeFotoImAlbum(albumId, assetId) {
 export async function entferneFoto(albumId, assetId) {
   await verlangeFotoImAlbum(albumId, assetId)
   await aendereFotos(albumId, (links) => ohneFoto(links, assetId))
-  await archiviere(assetId)
+  await archiviereWennUnbenutzt(assetId, albumId)
 }
 
 export async function beschreibeFoto(albumId, assetId, beschreibung) {

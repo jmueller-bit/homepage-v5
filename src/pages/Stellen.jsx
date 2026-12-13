@@ -45,11 +45,9 @@ function Stellen() {
   const [jobs, setJobs] = useState(null);
 
   useEffect(() => {
-    // Stellen aus Contentful; die Mathe-Anzeige der Live-Seite bleibt, bis sie dort selbst gepflegt ist
-    const mitMathe = (data) =>
-      data.some((j) => /mathematik/i.test(j.title || '')) ? data : [...data, STELLE_MATHE];
+    // Stellen aus Contentful; nur wenn Contentful nicht erreichbar ist, gilt der statische Fallback
     getStellenAngebote()
-      .then((data) => setJobs(mitMathe(data)))
+      .then(setJobs)
       .catch(() => setJobs([STELLE_MATHE]));
   }, []);
 
@@ -61,6 +59,8 @@ function Stellen() {
     >
       {jobs === null ? (
         <p aria-live="polite">Stellenangebote werden geladen …</p>
+      ) : jobs.length === 0 ? (
+        <p>Derzeit sind keine offenen Stellen ausgeschrieben.</p>
       ) : (
         jobs.map((job) => <Stelle key={job.id} job={job} />)
       )}

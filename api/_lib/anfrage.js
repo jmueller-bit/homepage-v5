@@ -8,8 +8,9 @@ const MIN_SEKUNDEN = 3 // schneller füllt kein Mensch das Formular aus
 // Prüft eine Anfrage; gibt null zurück, wenn sie nach Spam aussieht (dann still „erfolgreich“ antworten)
 export function pruefeAnfrage(daten, jetzt = Date.now()) {
   if (daten.website) return null // Honigtopf-Feld: für Menschen unsichtbar
-  const gestartet = Number(daten.gestartet)
-  if (!Number.isFinite(gestartet) || jetzt - gestartet < MIN_SEKUNDEN * 1000 || jetzt - gestartet > 24 * 3600 * 1000) return null
+  // Verstrichene Zeit im Browser statt Uhrenvergleich (verhindert stille Verluste bei verstellter Geräteuhr oder offenen Tabs)
+  const dauer = daten.verstrichen !== undefined ? Number(daten.verstrichen) : jetzt - Number(daten.gestartet)
+  if (!Number.isFinite(dauer) || dauer < MIN_SEKUNDEN * 1000) return null
   const email = typeof daten.email === 'string' ? daten.email.trim() : ''
   if (!EMAIL.test(email) || email.length > 200) throw new Eingabefehler('Bitte eine gültige E-Mail-Adresse eingeben.')
   return {

@@ -23,7 +23,7 @@ function Anfrage() {
       const antwort = await fetch('/api/anfrage', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ ...form, gestartet: gestartet.current }),
+        body: JSON.stringify({ ...form, verstrichen: gestartet.current ? Date.now() - gestartet.current : 0 }),
       });
       const daten = await antwort.json().catch(() => null);
       if (!antwort.ok || !daten?.success) throw new Error(daten?.error || 'Die Anfrage konnte nicht gesendet werden.');
