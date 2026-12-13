@@ -74,38 +74,63 @@ export function baueStatistik({ tage, gesamt, verlauf, seiten, herkunft, geraete
 
 // --- Vercel API-Abruf ---
 
+async function holeJson(url, token) {
+  const antwort = await fetch(url, { headers: { authorization: `Bearer ${token}` } })
+  const roh = await antwort.text()
+  let daten = null
+  try { daten = JSON.parse(roh) } catch { /* Klartext */ }
+  return { ok: antwort.ok, status: antwort.status, daten, meldung: daten?.error?.message || daten?.message || roh.slice(0, 200) }
+}
+
 async function frageVercel(pfad, params, token) {
   const url = new URL(`https://api.vercel.com/v1/query/web-analytics/${pfad}`)
   for (const [k, v] of Object.entries(params)) {
     if (v !== undefined && v !== '') url.searchParams.set(k, String(v))
   }
-  const antwort = await fetch(url, { headers: { authorization: `Bearer ${token}` } })
-  if (!antwort.ok) {
-    const roh = await antwort.text()
-    let meldung = roh.slice(0, 200)
-    try {
-      const j = JSON.parse(roh)
-      meldung = j?.error?.message || j?.message || meldung
-    } catch { /* Klartext behalten */ }
-    if (antwort.status === 401 || antwort.status === 403) {
-      throw new Eingabefehler(`Vercel-Zugriff abgelehnt (${antwort.status}): ${meldung}`)
+  const r = await holeJson(url, token)
+  if (!r.ok) {
+    if (r.status === 401 || r.status === 403) {
+      throw new Eingabefehler(`Vercel-Zugriff abgelehnt (${r.status}): ${r.meldung}`)
     }
-    throw new Eingabefehler(`Vercel Web Analytics (${antwort.status} bei ${pfad}): ${meldung}`)
+    throw new Eingabefehler(`Vercel Web Analytics (${r.status} bei ${pfad}): ${r.meldung}`)
   }
-  return antwort.json()
+  return r.daten
+}
+
+// Hobby-/Privat-Konten erwarten oft keinen teamId-Parameter, Team-Konten dagegen schon: einmal prüfen, dann für alle Abfragen nutzen
+async function findeBasis(projectId, teamId, spanne, token) {
+  const varianten = process.env.VERCEL_TEAM_ID
+    ? [{ projectId, teamId, ...spanne }]
+    : [{ projectId, ...spanne }, { projectId, teamId, ...spanne }]
+  let letzter = null
+  for (const basis of varianten) {
+    const url = new URL('https://api.vercel.com/v1/query/web-analytics/visits/count')
+    for (const [k, v] of Object.entries(basis)) if (v) url.searchParams.set(k, String(v))
+    const r = await holeJson(url, token)
+    if (r.ok) return { basis, gesamt: r.daten }
+    letzter = r
+    if (r.status !== 404) break
+  }
+  // Hilfreiche Diagnose für Admins bei 404: erkennt, ob das Token das Projekt überhaupt sieht
+  if (letzter?.status === 404) {
+    const check = await holeJson(new URL(`https://api.vercel.com/v9/projects/${encodeURIComponent(projectId)}`), token)
+    if (!check.ok) {
+      throw new Eingabefehler(`VERCEL_API_TOKEN hat keinen Zugriff auf Projekt ${projectId} (${check.status}). Bitte Personal Access Token mit Scope „Full Account“ oder „jurgens-projects“ erstellen.`)
+    }
+  }
+  throw new Eingabefehler(`Vercel Web Analytics (${letzter?.status || 500}): ${letzter?.meldung || 'Unbekannter Fehler'}`)
 }
 
 export async function ladeStatistik(request) {
-  const token = process.env.VERCEL_API_TOKEN
-  const projectId = process.env.VERCEL_PROJECT_ID || STANDARD_PROJEKT
-  const teamId = process.env.VERCEL_TEAM_ID || STANDARD_TEAM
+  const token = (process.env.VERCEL_API_TOKEN || '').trim()
+  const projectId = (process.env.VERCEL_PROJECT_ID || STANDARD_PROJEKT).trim()
+  const teamId = (process.env.VERCEL_TEAM_ID || STANDARD_TEAM).trim()
   const tage = parseTage(new URL(request.url).searchParams.get('tage'))
 
   if (!token) return { eingerichtet: false, tage, projectId }
 
-  const basis = { projectId, teamId, ...zeitraum(tage) }
-  const [gesamt, verlauf, seiten, herkunft, geraete] = await Promise.all([
-    frageVercel('visits/count', basis, token),
+  const { basis, gesamt } = await findeBasis(projectId, teamId, zeitraum(tage), token)
+  const [verlauf, seiten, herkunft, geraete] = await Promise.all([
     frageVercel('visits/aggregate', { ...basis, by: 'day', limit: 31 }, token),
     frageVercel('visits/aggregate', { ...basis, by: 'requestPath', limit: 15 }, token),
     frageVercel('visits/aggregate', { ...basis, by: 'referrerHostname', limit: 10 }, token),
