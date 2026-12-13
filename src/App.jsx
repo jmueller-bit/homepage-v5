@@ -33,6 +33,7 @@ const AdminTeam = lazy(() => import('./pages/admin/Team'));
 const AdminZugaenge = lazy(() => import('./pages/admin/Zugaenge'));
 const AdminStellen = lazy(() => import('./pages/admin/Stellen'));
 const AdminProtokoll = lazy(() => import('./pages/admin/Protokoll'));
+const AdminStatistik = lazy(() => import('./pages/admin/Statistik'));
 const NichtGefunden = lazy(() => import('./pages/NichtGefunden'));
 const Sitemap = lazy(() => import('./pages/Sitemap'));
 const Philosophie = lazy(() => import('./pages/Philosophie'));
@@ -82,6 +83,7 @@ export function AppInhalt() {
             <Route path="/admin/zugaenge" element={<AdminZugaenge />} />
             <Route path="/admin/stellen" element={<AdminStellen />} />
             <Route path="/admin/protokoll" element={<AdminProtokoll />} />
+            <Route path="/admin/statistik" element={<AdminStatistik />} />
             <Route path="*" element={<NichtGefunden />} />
           </Routes>
           </Suspense>

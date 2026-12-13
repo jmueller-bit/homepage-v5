@@ -298,3 +298,63 @@
   margin-bottom: 16px;
 }
 .admin-protokoll li { padding: 10px 4px; }
+
+.admin-zeitraum { margin-bottom: 24px; }
+
+.admin-kennzahlen {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.admin-kennzahlen li {
+  display: grid;
+  gap: 4px;
+  padding: 20px 24px;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-top: 6px solid var(--logo-gruen);
+  border-radius: var(--radius);
+}
+.admin-kennzahlen li:nth-child(2) { border-top-color: var(--logo-ocker); }
+.admin-kennzahlen span { font-size: 0.9rem; color: var(--ink-muted); }
+.admin-kennzahlen strong { font-family: var(--font-display); font-size: 2.2rem; font-weight: 400; line-height: 1.1; }
+
+.admin-verlauf {
+  padding: 20px;
+  margin-bottom: 32px;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+.admin-diagramm { display: block; width: 100%; height: 150px; }
+.admin-balken { fill: var(--logo-gruen); }
+.admin-balken:hover { fill: var(--accent); }
+.admin-verlauf-achse {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.admin-stat-block { margin-bottom: 32px; }
+.admin-stat-liste li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 10px 4px;
+}
+.admin-stat-liste span { font-size: 0.9rem; color: var(--ink-muted); }
+
+.admin-stat-hinweis {
+  padding: 24px;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-left: 6px solid var(--logo-ocker);
+  border-radius: var(--radius);
+}
+.admin-einrichten { margin: 16px 0 20px 20px; display: grid; gap: 8px; }

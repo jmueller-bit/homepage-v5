@@ -34,6 +34,7 @@ export const speichereBeitrag = (beitrag) => anfrage('/api/neuigkeiten', { metho
 export const entferneBeitrag = (id) => anfrage('/api/neuigkeiten', { method: 'DELETE', body: { id } })
 
 export const ladeProtokoll = () => anfrage('/api/zugaenge?ansicht=protokoll')
+export const ladeStatistik = (tage = 30) => anfrage(`/api/zugaenge?ansicht=statistik&tage=${tage}`)
 
 // Einfache Eintragsarten: termine, team, zugaenge
 export const ladeListe = (art) => anfrage(`/api/${art}`)
