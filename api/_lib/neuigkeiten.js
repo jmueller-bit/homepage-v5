@@ -1,6 +1,6 @@
 import { cma, feld, lokal } from './cma.js'
 import { Eingabefehler, istId, pruefeText } from './eingabe.js'
-import { veroeffentliche, archiviereWennUnbenutzt, istNewsFoto } from './assets.js'
+import { veroeffentliche, archiviereWennUnbenutzt, istNewsFoto, ladeAssets } from './assets.js'
 
 // --- Reine Hilfen (getestet in neuigkeiten.test.mjs) ---
 
@@ -98,12 +98,6 @@ export function zuBeitrag(eintrag, assets = new Map()) {
 
 // --- Contentful-Abläufe ---
 
-async function ladeAssets(ids) {
-  if (!ids.length) return new Map()
-  const daten = await cma(`/assets?sys.id[in]=${ids.slice(0, 100).join(',')}&limit=100`)
-  return new Map(daten.items.map((a) => [a.sys.id, a]))
-}
-
 async function holeEintrag(id) {
   const eintrag = await cma(`/entries/${id}`)
   if (eintrag.sys.contentType.sys.id !== 'newsArtikel' || eintrag.sys.archivedVersion) throw new Eingabefehler('Beitrag nicht gefunden.')
@@ -166,8 +160,14 @@ export async function legeBeitragAn(beitrag) {
     body: { fields: felder(beitrag) },
   })
   if (beitrag.veroeffentlichen) {
-    await veroeffentlicheFotos(beitrag.fotos)
-    await cma(`/entries/${eintrag.sys.id}/published`, { method: 'PUT', version: eintrag.sys.version })
+    try {
+      await veroeffentlicheFotos(beitrag.fotos)
+      await cma(`/entries/${eintrag.sys.id}/published`, { method: 'PUT', version: eintrag.sys.version })
+    } catch (e) {
+      // Kein halber Entwurf zurücklassen, sonst entsteht beim erneuten Versuch ein Doppel
+      await cma(`/entries/${eintrag.sys.id}/archived`, { method: 'PUT', version: eintrag.sys.version }).catch(() => {})
+      throw e
+    }
   }
   return { id: eintrag.sys.id }
 }

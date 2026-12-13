@@ -1,6 +1,6 @@
 import { cma, feld, lokal, CmaFehler } from './cma.js'
 import { Eingabefehler, istId, pruefeText, pruefeBeschreibung } from './eingabe.js'
-import { legeFotoAn, archiviereWennUnbenutzt, raeumeAuf } from './assets.js'
+import { legeFotoAn, archiviereWennUnbenutzt, raeumeAuf, ladeAssets } from './assets.js'
 
 export { Eingabefehler, istId, pruefeBeschreibung }
 
@@ -47,16 +47,6 @@ export function zuAlbum(eintrag, assets) {
 }
 
 // Contentful-Abläufe
-
-async function ladeAssets(ids) {
-  const karte = new Map()
-  for (let i = 0; i < ids.length; i += 100) {
-    const teil = ids.slice(i, i + 100)
-    const daten = await cma(`/assets?sys.id[in]=${teil.join(',')}&limit=100`)
-    daten.items.forEach((a) => karte.set(a.sys.id, a))
-  }
-  return karte
-}
 
 export async function listeAlben() {
   const daten = await cma('/entries?content_type=galleryImage&order=fields.reihenfolge,-sys.createdAt&limit=200&sys.archivedAt[exists]=false')
@@ -156,9 +146,11 @@ export async function ordneFotos(albumId, ids) {
 
 // Alben-Reihenfolge in der Galerie: Feld „reihenfolge“ = Position; Online-Alben werden neu veröffentlicht
 export async function ordneAlben(ids) {
+  const daten = await cma('/entries?content_type=galleryImage&limit=200&sys.archivedAt[exists]=false')
+  const karte = new Map(daten.items.map((e) => [e.sys.id, e]))
+  if (!ids.every((id) => karte.has(id))) throw new Eingabefehler('Album nicht gefunden.')
   for (const [i, id] of ids.entries()) {
-    const eintrag = await cma(`/entries/${id}`)
-    if (eintrag.sys.contentType.sys.id !== 'galleryImage' || eintrag.sys.archivedVersion) throw new Eingabefehler('Album nicht gefunden.')
+    const eintrag = karte.get(id)
     if (feld(eintrag.fields, 'reihenfolge') === i + 1) continue
     const neu = await cma(`/entries/${id}`, {
       method: 'PUT',

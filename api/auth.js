@@ -1,11 +1,16 @@
 import { pruefeSitzung, leseCookie, sitzungsCookie, gleicheHerkunft, json } from './_lib/sitzung.js'
+import { aktuelleRolle } from './_lib/redakteure.js'
 import { anmelden } from './_lib/anmeldung.js'
 
 // Anmeldung in einer Function (Vercel Hobby erlaubt nur 12): GET = aktuelle Sitzung,
 // POST ?aktion=login (Google-Token) bzw. ?aktion=logout
 export async function GET(request) {
   try {
-    return json({ success: true, data: await pruefeSitzung(leseCookie(request)) })
+    const sitzung = await pruefeSitzung(leseCookie(request))
+    if (!sitzung) return json({ success: true, data: null })
+    const rolle = await aktuelleRolle(sitzung.email)
+    if (!rolle) return json({ success: true, data: null }, 200, { 'set-cookie': sitzungsCookie(null, request) })
+    return json({ success: true, data: { ...sitzung, rolle } })
   } catch (error) {
     console.error('Sitzung prüfen fehlgeschlagen:', error)
     return json({ success: false, error: 'Verwaltung ist nicht eingerichtet' }, 500)

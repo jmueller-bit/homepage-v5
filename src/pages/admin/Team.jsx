@@ -41,7 +41,9 @@ function TeamVerwaltung() {
 
         {fehler && <p className="admin-fehler" role="alert">{fehler}</p>}
         <div className="admin-aktionen">
-          <button type="submit" className="btn btn-primary" disabled={arbeitet}>{arbeitet ? 'Wird gespeichert …' : 'Speichern und veröffentlichen'}</button>
+          <button type="submit" className="btn btn-primary" disabled={arbeitet}>
+            {arbeitet ? 'Wird gespeichert …' : form.id && !form.veroeffentlicht ? 'Als Entwurf speichern' : 'Speichern und veröffentlichen'}
+          </button>
           <button type="button" className="btn btn-secondary" onClick={() => setForm(null)}>Abbrechen</button>
         </div>
       </form>
@@ -71,7 +73,6 @@ function TeamVerwaltung() {
           ))}
         </ul>
       )}
-      <p className="admin-hinweis">Personen, die nur auf der alten Website stehen, zeigt die Teamseite weiterhin, bis sie hier eingetragen sind.</p>
     </>
   );
 }

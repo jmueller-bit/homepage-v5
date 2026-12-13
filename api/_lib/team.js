@@ -1,6 +1,6 @@
-import { cma, lokal } from './cma.js'
+import { lokal } from './cma.js'
 import { Eingabefehler, istId, pruefeText } from './eingabe.js'
-import { veroeffentliche, archiviereWennUnbenutzt, istEigenesFoto, PRAEFIX } from './assets.js'
+import { veroeffentliche, archiviereWennUnbenutzt, istEigenesFoto, PRAEFIX, ladeAssets } from './assets.js'
 import { listeEintraege, legeEintragAn, aendereEintrag, archiviereEintrag, holeEintrag, basis, feld } from './eintraege.js'
 import { zuRichText, vonRichText } from './neuigkeiten.js'
 
@@ -17,12 +17,6 @@ export function pruefePerson({ name, funktion, beschreibung, foto, reihenfolge }
     foto: foto || null,
     reihenfolge: r,
   }
-}
-
-async function ladeAssets(ids) {
-  if (!ids.length) return new Map()
-  const daten = await cma(`/assets?sys.id[in]=${ids.join(',')}&limit=100`)
-  return new Map(daten.items.map((a) => [a.sys.id, a]))
 }
 
 export function zuPerson(e, assets = new Map()) {
@@ -67,7 +61,7 @@ async function raeumeFotoAuf(fotoId, ausser) {
 
 export async function listeTeam() {
   const eintraege = await listeEintraege(TYP, 'fields.reihenfolge,fields.name')
-  const assets = await ladeAssets([...new Set(eintraege.map((e) => feld(e.fields, 'foto')?.sys.id).filter(Boolean))].slice(0, 100))
+  const assets = await ladeAssets([...new Set(eintraege.map((e) => feld(e.fields, 'foto')?.sys.id).filter(Boolean))])
   return eintraege.map((e) => zuPerson(e, assets))
 }
 

@@ -74,14 +74,7 @@ function Team() {
             <li key={member.id}>
               <button type="button" className="team-card" onClick={() => openModal(member)}>
                 <span className="team-photo">
-                  {member.photo ? (
-                    <img src={member.photo.url} alt="" loading="lazy" width="400" height="400" />
-                  ) : member.foto ? (
-                    <picture>
-                      <source type="image/webp" srcSet={`${member.foto}.webp`} />
-                      <img src={`${member.foto}.jpg`} alt="" loading="lazy" width="480" height="480" />
-                    </picture>
-                  ) : null}
+                  {member.photo && <img src={member.photo.url} alt="" loading="lazy" width="400" height="400" />}
                 </span>
                 <span className="team-info">
                   <span className="team-name">{member.name}</span>
@@ -100,17 +93,14 @@ function Team() {
               ×
             </button>
             
-            {(selectedMember.photo || selectedMember.foto) && (
+            {selectedMember.photo && (
               <div className="modal-image">
-                <img
-                  src={selectedMember.photo ? selectedMember.photo.url : `${selectedMember.foto}.jpg`}
-                  alt={selectedMember.name}
-                />
+                <img src={selectedMember.photo.url} alt={selectedMember.name} />
               </div>
             )}
             
             <div className="modal-body">
-              <h2>{selectedMember.name}{selectedMember.titel ? `, ${selectedMember.titel}` : ''}</h2>
+              <h2>{selectedMember.name}</h2>
               <p className="modal-role">{selectedMember.role}</p>
               {selectedMember.bioRichText ? (
                 <div className="modal-bio">

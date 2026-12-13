@@ -1,3 +1,5 @@
+import { cma, CmaFehler } from './cma.js'
+
 // Wer darf in den Verwaltungsbereich? Admins nur aus ADMIN_EMAILS (Vercel-Einstellungen),
 // Lehrer:innen aus veröffentlichten Einträgen des Contentful-Typs „redakteur“ (Feld email).
 // Admin kommt bewusst nie aus Contentful: dort kann jede:r mit Redaktionsrechten Einträge anlegen.
@@ -17,17 +19,15 @@ export function rolleFuer(email, { adminEmails = '', eintraege = [] } = {}) {
 }
 
 export async function ladeRedakteure() {
-  const space = process.env.VITE_CONTENTFUL_SPACE_ID
-  const env = process.env.VITE_CONTENTFUL_ENVIRONMENT || 'master'
-  const token = process.env.CONTENTFUL_MANAGEMENT_TOKEN
-  if (!space || !token) return []
-  const url = `https://api.contentful.com/spaces/${space}/environments/${env}/entries?content_type=redakteur&limit=500`
-  const antwort = await fetch(url, { headers: { authorization: `Bearer ${token}` } })
-  // Typ noch nicht angelegt: dann gelten nur die ADMIN_EMAILS
-  if (antwort.status === 400 || antwort.status === 404) return []
-  if (!antwort.ok) throw new Error(`Contentful antwortet mit ${antwort.status}`)
-  const daten = await antwort.json()
-  return daten.items || []
+  if (!process.env.VITE_CONTENTFUL_SPACE_ID || !process.env.CONTENTFUL_MANAGEMENT_TOKEN) return []
+  try {
+    const daten = await cma('/entries?content_type=redakteur&limit=500')
+    return daten.items || []
+  } catch (e) {
+    // Typ noch nicht angelegt: dann gelten nur die ADMIN_EMAILS
+    if (e instanceof CmaFehler && (e.status === 400 || e.status === 404)) return []
+    throw e
+  }
 }
 
 export async function aktuelleRolle(email) {

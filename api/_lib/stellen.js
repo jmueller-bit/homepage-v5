@@ -1,6 +1,6 @@
-import { cma, lokal } from './cma.js'
+import { lokal } from './cma.js'
 import { Eingabefehler, istId, pruefeText } from './eingabe.js'
-import { veroeffentliche, archiviereWennUnbenutzt, istEigenesFoto, PRAEFIX } from './assets.js'
+import { veroeffentliche, archiviereWennUnbenutzt, istEigenesFoto, PRAEFIX, ladeAssets } from './assets.js'
 import { listeEintraege, legeEintragAn, aendereEintrag, archiviereEintrag, holeEintrag, basis, feld } from './eintraege.js'
 import { zuRichText, vonRichText } from './neuigkeiten.js'
 
@@ -16,12 +16,6 @@ export function pruefeStelle({ position, kurz, text, anhang }) {
     text: pruefeText(text, { max: 20000, name: 'Die Beschreibung' }),
     anhang: anhang || null,
   }
-}
-
-async function ladeAssets(ids) {
-  if (!ids.length) return new Map()
-  const daten = await cma(`/assets?sys.id[in]=${ids.join(',')}&limit=100`)
-  return new Map(daten.items.map((a) => [a.sys.id, a]))
 }
 
 export function zuStelle(e, assets = new Map()) {
@@ -59,7 +53,7 @@ async function raeumeAnhangAuf(id, ausser) {
 
 export async function listeStellen() {
   const eintraege = await listeEintraege(TYP, '-sys.createdAt')
-  const assets = await ladeAssets([...new Set(eintraege.map((e) => feld(e.fields, 'medien')?.sys.id).filter(Boolean))].slice(0, 100))
+  const assets = await ladeAssets([...new Set(eintraege.map((e) => feld(e.fields, 'medien')?.sys.id).filter(Boolean))])
   return eintraege.map((e) => zuStelle(e, assets))
 }
 

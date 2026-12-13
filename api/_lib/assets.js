@@ -105,6 +105,16 @@ export async function raeumeAuf(assetId) {
   }
 }
 
+// Assets in 100er-Paketen laden (Contentful liefert höchstens 100 je Anfrage)
+export async function ladeAssets(ids) {
+  const karte = new Map()
+  for (let i = 0; i < ids.length; i += 100) {
+    const daten = await cma(`/assets?sys.id[in]=${ids.slice(i, i + 100).join(',')}&limit=100`)
+    daten.items.forEach((a) => karte.set(a.sys.id, a))
+  }
+  return karte
+}
+
 // Archiviert ein Foto nur, wenn kein anderer (nicht archivierter) Eintrag es noch verwendet
 export async function archiviereWennUnbenutzt(assetId, ausser) {
   const daten = await cma(`/entries?links_to_asset=${assetId}&limit=100`)
