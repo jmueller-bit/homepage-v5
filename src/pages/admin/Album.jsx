@@ -61,7 +61,12 @@ function Foto({ albumId, foto, nr, anzahl, beiVerschieben, beiEntfernt, beiFehle
           onBlur={() => speichern()} maxLength={300} enterKeyHint="done" placeholder="z. B. Kinder bauen ein Insektenhotel" />
         {geaendert && <button type="submit" className="btn btn-primary admin-speichern">Beschreibung speichern</button>}
       </form>
-      {teilenErlaubt && <TeilenKnopf fotos={[foto]} />}
+      {teilenErlaubt && (
+        <>
+          <TeilenKnopf fotos={[foto]} />
+          <p className="admin-hinweis admin-teilen-hinweis">Nur teilen, wenn die Eltern auch Instagram zugestimmt haben (Häkchen oben im Album).</p>
+        </>
+      )}
       <div className="admin-foto-fuss">
         <span className="admin-status" aria-live="polite">{status}</span>
         <button type="button" className="admin-entfernen" onClick={entfernen}>Entfernen</button>
