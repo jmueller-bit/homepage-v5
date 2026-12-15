@@ -2,9 +2,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import AdminRahmen from './AdminRahmen';
 import FotoUpload from './FotoUpload';
+import TeilenKnopf from './TeilenKnopf';
+import { MAX_TEILEN } from './teilen';
 import { ladeAlbum, beschreibeFoto, entferneFoto, fotoInsAlbum, ordneFotos } from './adminApi';
 
-function Foto({ albumId, foto, nr, anzahl, beiVerschieben, beiEntfernt, beiFehler }) {
+function Foto({ albumId, foto, nr, anzahl, beiVerschieben, beiEntfernt, beiFehler, teilenErlaubt }) {
   const [text, setText] = useState(foto.beschreibung);
   const [gespeichert, setGespeichert] = useState(foto.beschreibung);
   const [status, setStatus] = useState('');
@@ -59,6 +61,7 @@ function Foto({ albumId, foto, nr, anzahl, beiVerschieben, beiEntfernt, beiFehle
           onBlur={() => speichern()} maxLength={300} enterKeyHint="done" placeholder="z. B. Kinder bauen ein Insektenhotel" />
         {geaendert && <button type="submit" className="btn btn-primary admin-speichern">Beschreibung speichern</button>}
       </form>
+      {teilenErlaubt && <TeilenKnopf fotos={[foto]} />}
       <div className="admin-foto-fuss">
         <span className="admin-status" aria-live="polite">{status}</span>
         <button type="button" className="admin-entfernen" onClick={entfernen}>Entfernen</button>
@@ -79,6 +82,7 @@ function AlbumInhalt() {
   const neuesFoto = useCallback((foto) => setAlbum((a) => ({ ...a, veroeffentlicht: true, fotos: [...a.fotos, foto] })), []);
   const entfernt = (fotoId) => setAlbum((a) => ({ ...a, fotos: a.fotos.filter((f) => f.id !== fotoId) }));
   const [ordnet, setOrdnet] = useState(false);
+  const [instagram, setInstagram] = useState(false);
 
   // Sofort umstellen, dann speichern; bei einem Fehler zurück zur alten Reihenfolge
   const verschieben = async (fotoId, ziel) => {
@@ -113,10 +117,24 @@ function AlbumInhalt() {
       {album.fotos.length > 1 && <p className="admin-hinweis" aria-live="polite">{ordnet ? 'Reihenfolge wird gespeichert …' : 'Mit ← und → ordnen. Das erste Foto ist das Titelbild in der Galerie.'}</p>}
 
       {album.fotos.length > 0 && (
+        <section className="admin-instagram" aria-label="Auf Instagram teilen">
+          <label className="admin-einwilligung">
+            <input type="checkbox" checked={instagram} onChange={(e) => setInstagram(e.target.checked)} />
+            <span>Die Eltern der erkennbaren Kinder haben <strong>auch der Veröffentlichung auf Instagram</strong> zugestimmt.</span>
+          </label>
+          {instagram && (
+            <p>
+              <TeilenKnopf fotos={album.fotos} beschriftung={album.fotos.length > MAX_TEILEN ? `Erste ${MAX_TEILEN} Fotos teilen` : 'Alle Fotos teilen'} />
+            </p>
+          )}
+          <p className="admin-hinweis">Am Handy öffnet „Jetzt teilen“ das Teilen-Menü; dort Instagram wählen. Reihenfolge wie im Album.</p>
+        </section>
+      )}
+      {album.fotos.length > 0 && (
         <ul className="admin-fotos">
           {album.fotos.map((f, nr) => (
             <Foto key={f.id} albumId={album.id} foto={f} nr={nr} anzahl={album.fotos.length}
-              beiVerschieben={verschieben} beiEntfernt={entfernt} beiFehler={setFehler} />
+              beiVerschieben={verschieben} beiEntfernt={entfernt} beiFehler={setFehler} teilenErlaubt={instagram} />
           ))}
         </ul>
       )}

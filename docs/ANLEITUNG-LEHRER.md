@@ -30,6 +30,8 @@ Ein Foto weg: **Entfernen**. Es ist dann nicht mehr zu sehen, wird aber nicht en
 
 > Fotos mit erkennbaren Kindern nur hochladen, wenn die Eltern zugestimmt haben.
 
+**Auf Instagram teilen (am Handy):** Album öffnen → Häkchen „auch der Veröffentlichung auf Instagram zugestimmt“ setzen (nur wenn das wirklich so ist) → bei einem Foto **Teilen** oder oben **Alle Fotos teilen** → **Jetzt teilen** → im Teilen-Menü **Instagram** wählen. Bildtext und Hashtags schreiben Sie dann in Instagram.
+
 ## Einen Beitrag für „Aktuelles“ schreiben
 
 1. **Neuigkeiten** → **Neuen Beitrag schreiben**.

@@ -358,3 +358,13 @@
   border-radius: var(--radius);
 }
 .admin-einrichten { margin: 16px 0 20px 20px; display: grid; gap: 8px; }
+
+.admin-instagram {
+  display: grid;
+  gap: 12px;
+  padding: 20px 24px;
+  margin-bottom: 24px;
+  background: var(--rot-tint);
+  border-radius: var(--radius);
+}
+.admin-teilen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
