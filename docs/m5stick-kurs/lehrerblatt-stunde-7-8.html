@@ -1,0 +1,38 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><title>Lehrerblatt M5StickS3, Stunde 7 und 8</title><style>@page{size:A4;margin:16mm}*{-webkit-print-color-adjust:exact}body{font:10.5pt/1.5 Verdana,Arial,sans-serif;color:#222;margin:0}h1{font-size:20pt;color:#d9601a;margin:0 0 2mm}h2{font-size:13.5pt;color:#0f766e;margin:6mm 0 2mm;break-after:avoid}table{width:100%;border-collapse:collapse;margin:2mm 0}th{background:#0f766e;color:#fff;text-align:left}td,th{border:1px solid #bbb;padding:1.8mm 2.2mm;vertical-align:top}tr,pre,.box{break-inside:avoid}ul,ol{margin:1mm 0;padding-left:6mm}pre{background:#f4f1ea;padding:3mm;font:9pt/1.4 Menlo,monospace;white-space:pre-wrap}.box{background:#fff1e0;border:1px solid #d9601a;border-radius:2mm;padding:3mm 4mm;margin:3mm 0}.n{break-before:page}@page{margin:13mm}body{font-size:10pt;line-height:1.4}td,th{padding:1.2mm 2mm}h2{margin-top:4.5mm}td:first-child,td:nth-child(3){white-space:nowrap}ul{break-inside:avoid}</style><body><h1>Lehrerblatt: Stunde 7 und 8</h1><p>Pflanzenwächter · M5StickS3 mit UiFlow2 · 4 Kinder in 2 Teams, 12 bis 15 Jahre · je 50 Minuten</p><div class="box"><b>Ziel:</b> Die Kinder schließen einen Sensor an und finden durch Messen heraus, was seine Zahlen bedeuten (Stunde 7). Daraus bauen sie eine Anzeige, die vor Durst warnt (Stunde 8).</div><h2>Material</h2><ul><li>2 Earth Units. Laut Hersteller liegt ein Grove-Kabel (20 cm) bei, eigene Kabel sind nicht nötig.</li><li>2 Topfpflanzen, Untersetzer, kleine Gießkanne, Küchenrolle.</li><li>6 Becher, 3 pro Team, halb voll mit <b>derselben</b> Erde: trocken, feucht, nass. Trockene Erde einige Tage vorher ausbreiten.</li><li>Karten 14 bis 16 wieder auflegen. Stifte bereitlegen.</li></ul><h2>Vorher testen</h2><ol><li>Sensor anstecken und in UiFlow2 die Earth Unit hinzufügen. Menüname auf Karte 53 prüfen.</li><li>Pins einstellen: <b>analog = G10 (weiß), digital = G9 (gelb)</b>. Das ist aus dem Beispiel des Herstellers abgeleitet, nicht am StickS3 geprüft.</li><li>Block für die Spannung in mV verwenden (0 bis 3300). Der Analogwert geht bis 65535, das ist für Kinder unhandlich.</li><li>Alle drei Becher messen. Trocken und feucht müssen sich deutlich unterscheiden.</li><li><b>Wird die Zahl bei Wasser größer oder kleiner?</b> Ergebnis nur für Sie notieren, die Kinder finden es selbst heraus.</li></ol><h2>Stunde 7: Sensor kennenlernen (Karten 49 bis 56)</h2><table><tr><th>Min.</th><th>Was passiert</th><th>Karte</th></tr><tr><td>0–7</td><td>Finger-Test: Erde in den Bechern fühlen und ordnen. Frage: „Wie fühlt ein Computer das?“</td><td>49–50</td></tr><tr><td>7–15</td><td>Gerät ausschalten, Sensor anstecken, in die Erde stecken, einschalten</td><td>51–52</td></tr><tr><td>15–27</td><td>Sensor-Block holen, Zahl anzeigen, starten</td><td>53–54</td></tr><tr><td>27–42</td><td>Drei Becher messen, Zahlen aufschreiben, ankreuzen</td><td>55–56</td></tr><tr><td>42–50</td><td>Teams vergleichen. Sensor abtrocknen, Programm speichern</td><td>16</td></tr></table><h2 class="n">Stunde 8: Die Pflanze spricht (Karten 57 bis 64)</h2><table><tr><th>Min.</th><th>Was passiert</th><th>Karte</th></tr><tr><td>0–10</td><td>Grenze wählen: Mitte zwischen trocken und feucht. Taschenrechner ist erlaubt</td><td>57</td></tr><tr><td>10–28</td><td>Gesichter planen, Wenn-Block und Sonst-Block bauen</td><td>58–60</td></tr><tr><td>28–36</td><td>In den Bechern testen, bei Bedarf &lt; und &gt; tauschen</td><td>61</td></tr><tr><td>36–42</td><td>An der echten Pflanze messen, gießen, kurz warten, neu messen</td><td>62</td></tr><tr><td>42–50</td><td>Sensor heraus und abtrocknen. Pflanze taufen und vorstellen</td><td>63–64, 16</td></tr></table><p><b>Beispiel für die Grenze:</b> trocken 2500, feucht 1500. Rechnung: 2500 + 1500 = 4000, geteilt durch 2 ergibt 2000. Die Zahlen sind erfunden, eure werden anders sein.</p><div class="box"><b>Wasser und Strom:</b> Nur die Spitzen kommen in die Erde. Gerät und Laptop stehen abseits. Beim Gießen den Sensor herausnehmen. Wird ein Gerät nass: Kabel abziehen und ausschalten.<br><b>Sensor nicht stecken lassen:</b> Die Spitzen sind laut Hersteller nicht rostfest. Nur kurz messen, dann abtrocknen.</div><h2>Für schnelle und für unsichere Kinder</h2><ul><li><b>Schnell:</b> Ton bei Durst, drittes Gesicht für „zu nass“, oder Anzeige in Prozent.</li><li><b>Unsicher:</b> zuerst nur die Zahl anzeigen und das Gesicht selbst aufmalen.</li></ul><h2>Bei Legasthenie und Leseschwäche</h2><ul><li>Becher mit Symbolen beschriften: kein, ein oder drei Tropfen.</li><li>Bei vierstelligen Zahlen hilft ein Partnerkind: eines liest vor, eines schreibt.</li><li>&lt; und &gt; werden leicht verwechselt. Beide Zeichen groß auf Papier legen und ausprobieren lassen.</li></ul><h2>Wenn etwas nicht klappt</h2><table><tr><th>Problem</th><th>Lösung</th></tr><tr><td>Zahl ändert sich nicht</td><td>Stecker fest? Pins vertauscht? G10 und G9 tauschen</td></tr><tr><td>Immer 0 oder immer 3300</td><td>Sensor tiefer stecken, Erde andrücken. Gerät neu starten</td></tr><tr><td>Gesicht ist falsch herum</td><td>&lt; und &gt; tauschen</td></tr><tr><td>Gesicht springt hin und her</td><td>Grenze etwas verschieben oder länger warten</td></tr><tr><td>Kein Sensor-Block da</td><td>UiFlow2-Firmware aktualisieren. Ersatz: Wasserwaage mit dem eingebauten Bewegungssensor</td></tr></table><h2 class="n">Musterlösung als Text (nur für Lehrpersonen)</h2><p>Nach der UiFlow2-Dokumentation geschrieben, <b>nicht auf einem Gerät getestet</b>. Das Programm rechnet in Prozent um und funktioniert deshalb, egal ob die Zahl bei Wasser steigt oder sinkt.</p><pre>import time
+import M5
+from M5 import *
+from unit import EarthUnit
+
+TROCKEN = 2500     # eigene Messwerte in mV eintragen
+NASS = 1000        # darf größer oder kleiner als TROCKEN sein
+GRENZE = 40        # unter 40 % hat die Pflanze Durst
+
+earth_0 = None
+label0 = None
+label1 = None
+
+def setup():
+    global earth_0, label0, label1
+    M5.begin()
+    Widgets.fillScreen(0x222222)
+    label0 = Widgets.Label(&quot;:-)&quot;, 20, 70, 3.0, 0xFFFFFF, 0x222222,
+                           Widgets.FONTS.DejaVu18)
+    label1 = Widgets.Label(&quot;&quot;, 20, 160, 1.0, 0xFFFFFF, 0x222222,
+                           Widgets.FONTS.DejaVu18)
+    earth_0 = EarthUnit((10, 9))   # weiß = G10 (analog), gelb = G9
+
+def loop():
+    M5.update()
+    wert = earth_0.get_voltage_mv()
+    prozent = int((wert - TROCKEN) * 100 / (NASS - TROCKEN))
+    prozent = max(0, min(100, prozent))
+    if prozent &lt; GRENZE:
+        label0.setText(&quot;:-(&quot;)
+    else:
+        label0.setText(&quot;:-)&quot;)
+    label1.setText(&quot;%4d mV  &quot; % wert)
+    time.sleep(1)
+
+setup()
+while True:
+    loop()</pre></body></html>

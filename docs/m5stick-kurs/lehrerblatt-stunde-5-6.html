@@ -1,0 +1,71 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><title>Lehrerblatt M5StickS3, Stunde 5 und 6</title><style>@page{size:A4;margin:16mm}*{-webkit-print-color-adjust:exact}body{font:10.5pt/1.5 Verdana,Arial,sans-serif;color:#222;margin:0}h1{font-size:20pt;color:#d9601a;margin:0 0 2mm}h2{font-size:13.5pt;color:#0f766e;margin:6mm 0 2mm;break-after:avoid}table{width:100%;border-collapse:collapse;margin:2mm 0}th{background:#0f766e;color:#fff;text-align:left}td,th{border:1px solid #bbb;padding:1.8mm 2.2mm;vertical-align:top}tr,pre,.box{break-inside:avoid}ul,ol{margin:1mm 0;padding-left:6mm}pre{background:#f4f1ea;padding:3mm;font:9pt/1.4 Menlo,monospace;white-space:pre-wrap}.box{background:#fff1e0;border:1px solid #d9601a;border-radius:2mm;padding:3mm 4mm;margin:3mm 0}.n{break-before:page}@page{margin:13mm}body{font-size:10pt;line-height:1.4}td,th{padding:1.2mm 2mm}h2{margin-top:4.5mm}td:first-child,td:nth-child(3){white-space:nowrap}ul{break-inside:avoid}</style><body><h1>Lehrerblatt: Stunde 5 und 6</h1><p>Lärmampel · M5StickS3 mit UiFlow2 · 4 Kinder, 12 bis 15 Jahre · je 50 Minuten</p><div class="box"><b>Ziel:</b> Die Kinder messen Lautstärke und vergleichen Werte (Stunde 5). Dann legen sie Grenzen fest und programmieren eine Entscheidung mit drei Fällen (Stunde 6).</div><div class="box"><b>Wichtig, vorher testen:</b> In der UiFlow2-Dokumentation ist kein fertiger Block für Lautstärke beschrieben. Das Messen übernimmt deshalb das Startprogramm (Seite 3, Datei laermampel-start.py). Es ist noch <b>nicht auf einem Gerät getestet</b>. Bitte eine Woche vorher ausprobieren.</div><h2>Vorbereitung</h2><ol><li>Startprogramm in die Python-Ansicht von UiFlow2 einfügen und starten. Es soll eine Zahl erscheinen, die beim Klatschen steigt.</li><li><b>Einstellen:</b> Still soll unter 15 liegen, normales Reden bei 20 bis 50. Zahlen zu klein: FAKTOR kleiner machen. Zahlen zu groß: FAKTOR größer machen.</li><li>Prüfen, ob sich der Messteil in einen Code-Block der Block-Ansicht übernehmen lässt (Ergebnis in die Variable „Laut“). Wenn ja: als Projekt „Lärmampel-Start“ speichern, die Kinder bauen mit Blöcken weiter.</li><li>Wenn nein: <b>Plan B</b>, siehe Seite 2.</li><li>Karten 14 bis 16 (KI, Hilfe, Zeigen) wieder auflegen. Stifte bereitlegen.</li></ol><h2>Stunde 5: Lautstärke messen (Karten 33 bis 40)</h2><table><tr><th>Min.</th><th>Was passiert</th><th>Karte</th></tr><tr><td>0–7</td><td>Geräusche-Spiel: Augen zu, Geräusche der Lautstärke nach ordnen (Papier, Reden, Klatschen)</td><td>33–34</td></tr><tr><td>7–12</td><td>Datenschutz klären: Das Gerät macht aus dem Geräusch eine Zahl. Es speichert keinen Ton</td><td>35</td></tr><tr><td>12–25</td><td>Startprogramm öffnen, Box „Laut“ suchen, Ablauf besprechen</td><td>36–38</td></tr><tr><td>25–40</td><td>Starten, messen, Werte aufschreiben. Jeden Wert 3-mal messen</td><td>39–40</td></tr><tr><td>40–50</td><td>Werte vergleichen: Warum misst jedes Gerät etwas anderes? Speichern</td><td>16</td></tr></table><h2 class="n">Stunde 6: Die Ampel (Karten 41 bis 48)</h2><table><tr><th>Min.</th><th>Was passiert</th><th>Karte</th></tr><tr><td>0–8</td><td>Ampel-Spiel: Lehrperson sagt Zahlen, Kinder zeigen Rot, Gelb oder Grün. Danach eigene Grenzen wählen</td><td>41</td></tr><tr><td>8–25</td><td>Gemeinsam: zuerst Rot, dann Gelb, dann Grün einbauen</td><td>42–44</td></tr><tr><td>25–30</td><td>Starten und testen</td><td>45</td></tr><tr><td>30–40</td><td>Zahlen und Wartezeit anpassen</td><td>46–47</td></tr><tr><td>40–50</td><td>Eine Minute grün bleiben. Mündlich erklären: „Wenn …, sonst …“</td><td>48, 16</td></tr></table><p><b>Warum zuerst Rot?</b> Das Programm nimmt den ersten Fall, der stimmt. Steht Gelb oben, wird es nie rot, denn 80 ist auch größer als 30. Lasst die Kinder das ruhig ausprobieren.</p><div class="box"><b>Plan B ohne Code-Block:</b> Alle öffnen das fertige Programm in der Python-Ansicht. Die Lehrperson hat es eingefügt, die Kinder ändern nur <b>laut_rot</b> und <b>laut_gelb</b>. Die Karten 42 bis 44 liegen daneben und zeigen, was jede Zeile bedeutet.</div><h2>Für schnelle und für unsichere Kinder</h2><ul><li><b>Schnell:</b> Smiley statt Zahl, oder zählen, wie oft es rot war.</li><li><b>Unsicher:</b> zuerst nur zwei Farben, Rot und Grün.</li></ul><h2>Bei Legasthenie und Leseschwäche</h2><ul><li>Farben zusätzlich sprechen: „größer als 60, also Rot“.</li><li>Bei Rot-Grün-Schwäche zusätzlich ein Wort oder einen Smiley anzeigen.</li><li>Messwerte dürfen diktiert werden.</li></ul><h2>Rücksicht</h2><p>Die Ampel misst den Raum, nicht ein Kind. Niemanden als „zu laut“ herausgreifen. Wer empfindlich auf Lärm reagiert, misst die leisen Werte.</p><h2>Wenn etwas nicht klappt</h2><table><tr><th>Problem</th><th>Lösung</th></tr><tr><td>Zahl bleibt 0</td><td>FAKTOR kleiner machen. Mikrofon-Öffnung nicht zuhalten</td></tr><tr><td>Zahl ist immer 100</td><td>FAKTOR größer machen</td></tr><tr><td>Programm bleibt stehen</td><td>Gerät neu starten. Mikrofon und Lautsprecher nicht gleichzeitig nutzen</td></tr><tr><td>Nie gelb, nie rot</td><td>Reihenfolge prüfen: Rot, Gelb, Grün. Grenzen senken</td></tr><tr><td>Ampel flackert</td><td>Wartezeit auf 1 Sekunde erhöhen</td></tr></table><h2 class="n">Startprogramm (laermampel-start.py)</h2><p>Nach der UiFlow2-Dokumentation geschrieben, <b>nicht auf einem Gerät getestet</b>. Die Zahl geht von 0 bis 100 und ist keine Dezibel-Messung.</p><pre># Lärmampel: Startprogramm für Stunde 5 (M5StickS3, UiFlow2)
+# Misst nur die Lautstärke. Der Ton wird nicht gespeichert.
+import struct
+import time
+import M5
+from M5 import *
+
+RATE = 8000        # Messwerte pro Sekunde
+ANZAHL = 800       # 800 Werte = 0,1 Sekunden
+FAKTOR = 20        # am Gerät einstellen: kleiner = empfindlicher
+
+puffer = bytearray(ANZAHL * 2)
+label0 = None
+
+
+def lautstaerke(daten):
+    # Annahme: 16-Bit-Werte mit Vorzeichen. Ergebnis: 0 bis 100, keine Dezibel.
+    werte = struct.unpack(&quot;&lt;%dh&quot; % (len(daten) // 2), daten)
+    mitte = sum(werte) / len(werte)
+    abstand = sum(abs(w - mitte) for w in werte) / len(werte)
+    return min(100, int(abstand / FAKTOR))
+
+
+def messen():
+    Mic.record(puffer, RATE, False)
+    while Mic.isRecording():
+        time.sleep_ms(10)
+    return lautstaerke(puffer)
+
+
+def setup():
+    global label0
+    M5.begin()
+    Speaker.end()  # Lautsprecher aus, bevor das Mikrofon startet
+    Mic.begin()
+    Widgets.fillScreen(0x222222)
+    label0 = Widgets.Label(&quot;0&quot;, 30, 90, 3.0, 0xFFFFFF, 0x222222,
+                           Widgets.FONTS.DejaVu18)
+
+
+def loop():
+    M5.update()
+    laut = messen()
+    label0.setText(&quot;%3d&quot; % laut)
+    time.sleep_ms(300)
+
+
+if __name__ == &quot;__main__&quot;:
+    setup()
+    while True:
+        loop()
+</pre><h2 class="n">Musterlösung Stunde 6</h2><p>Das Startprogramm bleibt gleich. Nur <code>loop()</code> wird durch diesen Teil ersetzt:</p><pre>laut_rot = 60       # eigene Werte eintragen
+laut_gelb = 30
+alte_farbe = None
+
+def loop():
+    global alte_farbe
+    M5.update()
+    laut = messen()
+    if laut &gt; laut_rot:
+        farbe = 0xC62828      # rot
+    elif laut &gt; laut_gelb:
+        farbe = 0xF4C430      # gelb
+    else:
+        farbe = 0x2E9E5B      # grün
+    if farbe != alte_farbe:   # nur bei Wechsel neu zeichnen
+        Widgets.fillScreen(farbe)
+        label0.setColor(0x000000, farbe)
+        alte_farbe = farbe
+    label0.setText(&quot;%3d&quot; % laut)
+    time.sleep_ms(300)</pre></body></html>
