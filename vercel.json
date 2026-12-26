@@ -2,6 +2,118 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
+  "redirects": [
+    {
+      "source": "/anmeldung(/?)",
+      "destination": "/eltern/anmeldung",
+      "permanent": true
+    },
+    {
+      "source": "/philosophie(/?)",
+      "destination": "/ueber-uns/philosophie",
+      "permanent": true
+    },
+    {
+      "source": "/netzwerke(/?)",
+      "destination": "/ueber-uns/netzwerke",
+      "permanent": true
+    },
+    {
+      "source": "/als(/?)",
+      "destination": "/ueber-uns/netzwerke",
+      "permanent": true
+    },
+    {
+      "source": "/verein(/?)",
+      "destination": "/ueber-uns/verein",
+      "permanent": true
+    },
+    {
+      "source": "/team-4(/?)",
+      "destination": "/ueber-uns/team",
+      "permanent": true
+    },
+    {
+      "source": "/elffragen_(.*)",
+      "destination": "/ueber-uns/team",
+      "permanent": true
+    },
+    {
+      "source": "/schule-2(/?)",
+      "destination": "/schule",
+      "permanent": true
+    },
+    {
+      "source": "/werkstaetten(/?)",
+      "destination": "/schule",
+      "permanent": true
+    },
+    {
+      "source": "/kolleg(/?)",
+      "destination": "/schule",
+      "permanent": true
+    },
+    {
+      "source": "/foerdern(/?)",
+      "destination": "/unterstuetzen",
+      "permanent": true
+    },
+    {
+      "source": "/foerdern-2(/?)",
+      "destination": "/unterstuetzen",
+      "permanent": true
+    },
+    {
+      "source": "/danke(/?)",
+      "destination": "/unterstuetzen",
+      "permanent": true
+    },
+    {
+      "source": "/wirsuchen(/?)",
+      "destination": "/karriere/stellen",
+      "permanent": true
+    },
+    {
+      "source": "/datenschutzerklaerung(/?)",
+      "destination": "/datenschutz",
+      "permanent": true
+    },
+    {
+      "source": "/datenschutzerklarung_neu(/?)",
+      "destination": "/datenschutz",
+      "permanent": true
+    },
+    {
+      "source": "/2026/06/18/:rest*(/?)",
+      "destination": "/karriere/stellen",
+      "permanent": false
+    },
+    {
+      "source": "/:jahr(20\\d{2})/:rest*(/?)",
+      "destination": "/schulleben/news",
+      "permanent": false
+    },
+    {
+      "source": "/:art(blog|category|tag|author|feed)/:rest*(/?)",
+      "destination": "/schulleben/news",
+      "permanent": false
+    },
+    {
+      "source": "/wp-content/uploads/2022/04/Konzept.pdf",
+      "destination": "/dokumente/konzept.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/wp-content/uploads/2026/10/TEXT_Kostenubersicht_Schule_v2026-2027.pdf",
+      "destination": "/dokumente/kosten-2026-27.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/wp-content/uploads/:datei(.*\\.pdf)",
+      "destination": "/eltern/services",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/((?!api/).*)",

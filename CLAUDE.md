@@ -36,6 +36,7 @@ node api/_lib/anfrage.test.mjs      # Kennenlern-Formular: Prüfung, Spam-Schutz
 node api/_lib/funktionen.test.mjs   # höchstens 12 Vercel Functions (Hobby-Tarif)
 node api/_lib/protokoll.test.mjs    # Admin: Text für das Änderungsprotokoll
 node scripts/prerender-lib.test.mjs # Vorrendern: Kopf-Tags verschieben, Sitemap
+node scripts/weiterleitungen.test.mjs # alte WordPress-Adressen: Ziel existiert, keine neue Seite betroffen
 node scripts/prerender-dist.test.mjs # nach npm run build: jede Seite als HTML mit Titel, Text, Canonical
 ```
 
