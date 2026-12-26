@@ -369,3 +369,7 @@
 }
 .admin-teilen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .admin-teilen-hinweis { margin: 0; font-size: 0.85rem; }
+
+.admin-kurs { margin-bottom: 56px; }
+.admin-kurs .admin-hinweis { margin: 8px 0 0; max-width: 46em; }
+.admin-kurs .admin-aktionen { margin-bottom: 24px; }

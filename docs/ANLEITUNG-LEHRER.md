@@ -47,6 +47,10 @@ Wieder weg: Beitrag öffnen → **Von der Website nehmen**.
 1. **Termine** → **Titel** (z. B. „Kleiner Tag der offenen Tür“), **Datum**, bei Bedarf **Uhrzeit** und **Ort** (leer = im Zentrum).
 2. **Termin eintragen**. Die Startseite zeigt immer den nächsten Termin.
 
+## Lernmaterial für die Technik-Kurse öffnen
+
+**Lernmaterial** antippen. Pro Kurs gibt es **Alles in einem PDF**, die **Materialliste** und zu jeder Doppelstunde **Lehrerblatt** und **Bildkarten**. Zum Drucken am besten den Computer verwenden.
+
 ---
 
 ## Gut zu wissen
