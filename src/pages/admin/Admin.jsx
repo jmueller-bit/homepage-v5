@@ -5,6 +5,7 @@ const BEREICHE = [
   { titel: 'Fotoalben', text: 'Fotos vom Handy hochladen, Alben anlegen und ergänzen', rollen: ['lehrer', 'admin'], pfad: '/admin/alben' },
   { titel: 'Neuigkeiten', text: 'Beiträge schreiben, ändern, von der Seite nehmen', rollen: ['lehrer', 'admin'], pfad: '/admin/neuigkeiten' },
   { titel: 'Termine', text: 'Termine für die Startseite eintragen', rollen: ['lehrer', 'admin'], pfad: '/admin/termine' },
+  { titel: 'Lernmaterial', text: 'Lehrerblätter, Bildkarten und Materiallisten für die Technik-Kurse', rollen: ['lehrer', 'admin'], pfad: '/admin/lernmaterial' },
   { titel: 'Team', text: 'Personen und Porträts pflegen', rollen: ['admin'], pfad: '/admin/team' },
   { titel: 'Stellen', text: 'Stellenanzeigen mit PDF veröffentlichen und entfernen', rollen: ['admin'], pfad: '/admin/stellen' },
   { titel: 'Protokoll', text: 'Wer hat wann was veröffentlicht, geändert oder entfernt', rollen: ['admin'], pfad: '/admin/protokoll' },
