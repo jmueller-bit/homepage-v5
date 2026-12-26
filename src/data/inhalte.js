@@ -1,9 +1,8 @@
 // Inhalte der Live-Seite (docs/analyse/inhalte/), für mehrere Seiten gemeinsam genutzt
-const UPLOADS = 'https://www.astrid-lindgren-zentrum.at/wp-content/uploads';
 
 export const DOWNLOADS = {
-  konzept: { label: 'Konzept der Schule (PDF)', href: `${UPLOADS}/2022/04/Konzept.pdf` },
-  kosten: { label: 'Kosten & Details 2026/27 (PDF)', href: `${UPLOADS}/2026/10/TEXT_Kostenubersicht_Schule_v2026-2027.pdf` },
+  konzept: { label: 'Konzept der Schule (PDF)', href: '/dokumente/konzept.pdf' },
+  kosten: { label: 'Kosten & Details 2026/27 (PDF)', href: '/dokumente/kosten-2026-27.pdf' },
 };
 
 export const AUFNAHME = [

@@ -60,7 +60,7 @@ Bewusst nicht geplant: Newsletter, Chat-Widget, eingebettete Karten oder Social-
 
 ## 2 · Umzug auf die endgültige Domain
 
-Domain in Vercel verbinden, Basis-Adresse aus Punkt 1 umstellen, Domain beim Google-OAuth-Client als JavaScript-Quelle ergänzen, Anleitung für Lehrer:innen anpassen. Weiterleitungen von alten WordPress-Adressen (z. B. `/elffragen_christel/`) auf die neuen Seiten in `vercel.json`. Danach die alte WordPress-Installation abschalten.
+Domain in Vercel verbinden, Basis-Adresse aus Punkt 1 umstellen, Domain beim Google-OAuth-Client als JavaScript-Quelle ergänzen, Anleitung für Lehrer:innen anpassen. ✔ Weiterleitungen von alten WordPress-Adressen stehen in `vercel.json` (26.12.2026). Konzept und Kostenübersicht liegen jetzt in `public/dokumente/`. Alte Blogbeiträge leiten nur vorübergehend (307) auf „Aktuelles“, weil sie nicht übernommen sind. Danach die alte WordPress-Installation abschalten.
 
 ## 3 · Termine zum Mitnehmen
 
